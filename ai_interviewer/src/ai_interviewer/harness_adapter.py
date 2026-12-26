@@ -101,7 +101,7 @@ class HumanCopilot:
         eligible = [i for i, records in enumerate(self.indexes)
                     if any(r['type'] in ('function', 'excerpt') and r.get('code') for r in records)]
         if not eligible:
-            return {'question': None, 'reason': 'No indexed Python functions available.'}
+            return {'question': None, 'reason': 'No indexed source excerpts available. Check the committed main branch and supported file types.'}
         round_number = len(self.turns) // 2 if self.mode == 'copilot' else len(self.turns)
         index = eligible[round_number % len(eligible)]
         repo = self.repos[index]['name']
