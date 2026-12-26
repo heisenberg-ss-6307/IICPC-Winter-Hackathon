@@ -36,6 +36,36 @@ class AdapterTests(unittest.TestCase):
         self.assertTrue(any(r.get('name') == 'add' for r in records))
         self.assertFalse(any(r.get('name') == 'other' for r in records))
 
+    def test_go_source_excerpt(self):
+        (self.repo / 'main.go').write_text('package main\n\nfunc Sum(a, b int) int {\n return a + b\n}\n', encoding='utf-8')
+        subprocess.run(['git', '-C', str(self.repo), 'add', 'main.go'], check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(self.repo), '-c', 'user.name=Test',
+                        '-c', 'user.email=test@example.invalid', 'commit', '-m', 'Go fixture'],
+                       check=True, capture_output=True)
+        records = build_committed_index(self.repo)
+        excerpt = next(r for r in records if r['type'] == 'excerpt')
+        self.assertEqual(excerpt['language'], 'Go')
+        self.assertEqual(excerpt['start_line'], 3)
+        self.assertIn('return a + b', excerpt['code'])
+
+    def test_followup_uses_answer_only_in_copilot(self):
+        class Capture(FakeModel):
+            def generate(self, messages, max_new_tokens):
+                self.last = json.loads(messages[-1]['content'])
+                return super().generate(messages, max_new_tokens)
+        for mode in ('copilot', 'ai_only'):
+            model = Capture()
+            copilot = HumanCopilot(model)
+            copilot.start({}, [{'name': 'maths', 'path': str(self.repo)}], {}, [], mode)
+            first = copilot.suggest()
+            copilot.asked(first['question'])
+            copilot.record('It adds the two inputs.')
+            copilot.suggest()
+            if mode == 'copilot':
+                self.assertEqual(model.last['conversation']['answer'], 'It adds the two inputs.')
+            else:
+                self.assertIsNone(model.last['conversation'])
+
     def test_protocol_turn(self):
         copilot = HumanCopilot(FakeModel())
         brief = copilot.start({}, [{'name': 'maths', 'path': str(self.repo)}], {}, [], 'copilot')
@@ -47,6 +77,19 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(feedback['evidence'][0]['quote'], 'It returns the sum.')
         self.assertEqual(copilot.report()['verdict'], 'Inconclusive')
         self.assertIn('unclear', copilot.notes())
+
+    def test_prewarm_caches_opening_question(self):
+        class Counter(FakeModel):
+            calls = 0
+            def generate(self, messages, max_new_tokens):
+                self.calls += 1
+                return super().generate(messages, max_new_tokens)
+        model = Counter()
+        copilot = HumanCopilot(model, prewarm=True)
+        copilot.start({}, [{'name': 'maths', 'path': str(self.repo)}], {}, [], 'copilot')
+        self.assertEqual(model.calls, 1)
+        self.assertIsNotNone(copilot.suggest()['question'])
+        self.assertEqual(model.calls, 1)
 
     def test_rank_requires_reviewed_order(self):
         with patch('ai_interviewer.harness_adapter.os.getenv', return_value=''), self.assertRaises(ValueError):
