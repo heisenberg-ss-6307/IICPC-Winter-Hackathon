@@ -8,6 +8,12 @@ from ai_interviewer.question_generator import parse_model_json
 
 
 class DocumentTests(unittest.TestCase):
+    def test_activities_do_not_become_projects(self):
+        text = 'PROJECTS\nNotes\n- Built a tool.\nACTIVITIES\n- Joined a club.\n'
+        projects = extract_projects(text, [])
+        self.assertEqual([p['name'] for p in projects], ['Notes'])
+        self.assertEqual(len(projects[0]['claims']), 1)
+
     def test_model_json_fence(self):
         self.assertEqual(parse_model_json('```json\n{"question":"Q"}\n```'), {'question': 'Q'})
         with self.assertRaises(ValueError):

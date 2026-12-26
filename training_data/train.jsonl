@@ -1,0 +1,16 @@
+{"name": "sum_values", "code": "def sum_values(a, b):\n    return a + b", "area": "understanding", "question": "How does sum_values combine its inputs?"}
+{"name": "first_item", "code": "def first_item(items):\n    return items[0] if items else None", "area": "design_reasoning", "question": "Why does first_item return None for an empty list?"}
+{"name": "count_words", "code": "def count_words(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n    return counts", "area": "understanding", "question": "How does count_words update the count for a repeated word?"}
+{"name": "join_names", "code": "def join_names(names):\n    return \", \".join(names)", "area": "ownership", "question": "Which part of join_names did you implement?"}
+{"name": "read_rows", "code": "def read_rows(path):\n    with open(path) as f:\n        return [line.strip() for line in f]", "area": "design_reasoning", "question": "Why does read_rows strip each line?"}
+{"name": "sort_scores", "code": "def sort_scores(scores):\n    return sorted(scores, reverse=True)", "area": "understanding", "question": "What order does sort_scores return and why?"}
+{"name": "total_price", "code": "def total_price(prices):\n    return sum(prices)", "area": "job_fit", "question": "How does total_price aggregate the supplied prices?"}
+{"name": "find_label", "code": "def find_label(labels, target):\n    for i, label in enumerate(labels):\n        if label == target:\n            return i\n    return -1", "area": "understanding", "question": "When does find_label return minus one?"}
+{"name": "unique_ids", "code": "def unique_ids(ids):\n    return list(dict.fromkeys(ids))", "area": "design_reasoning", "question": "Why does unique_ids use a dictionary to remove duplicates?"}
+{"name": "format_date", "code": "def format_date(year, month):\n    return f\"{year}-{month:02d}\"", "area": "ownership", "question": "What did you contribute to format_date?"}
+{"name": "mean_score", "code": "def mean_score(scores):\n    return sum(scores) / len(scores) if scores else 0", "area": "design_reasoning", "question": "Why does mean_score return zero when there are no scores?"}
+{"name": "make_rows", "code": "def make_rows(values):\n    return [{\"value\": x} for x in values]", "area": "job_fit", "question": "How does make_rows transform each value into a record?"}
+{"name": "prefix_names", "code": "func prefixNames(names []string) []string {\n out := []string{}\n for _, n := range names { out = append(out, \"x-\" + n) }\n return out\n}", "area": "understanding", "question": "How does prefixNames construct its output slice?"}
+{"name": "doubleValues", "code": "function doubleValues(xs) {\n return xs.map(x => x * 2);\n}", "area": "understanding", "question": "How does doubleValues transform each element?"}
+{"name": "lastIndex", "code": "function lastIndex(xs) {\n return xs.length - 1;\n}", "area": "design_reasoning", "question": "What does lastIndex return for an empty array?"}
+{"name": "clip", "code": "def clip(value, low, high):\n    return max(low, min(value, high))", "area": "understanding", "question": "How does clip keep a value within the bounds?"}

@@ -9,7 +9,8 @@ URL = re.compile(r'https?://[^\s<>]+', re.I)
 BULLET = re.compile(r'^\s*[-*•]\s+(.+)$')
 SECTIONS = {'education', 'skills', 'experience', 'work experience', 'summary',
             'profile', 'certifications', 'awards', 'publications', 'achievements',
-            'technical skills', 'employment', 'languages', 'references'}
+            'technical skills', 'employment', 'languages', 'references', 'activities',
+            'extracurricular activities', 'volunteering', 'interests'}
 PROJECTS = {'projects', 'personal projects', 'technical projects', 'selected projects',
             'project experience'}
 

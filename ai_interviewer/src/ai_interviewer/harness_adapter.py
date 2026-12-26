@@ -2,7 +2,9 @@
 import json
 import os
 from pathlib import Path
+import re
 
+from .assessment import behavior, check_answer, rank_reports, requirement_matches
 from .committed_evidence import build_committed_index
 from .document_extract import extract_projects, extract_requirements
 from .timed_generator import TimedGenerator
@@ -102,10 +104,14 @@ class HumanCopilot:
                     if any(r['type'] in ('function', 'excerpt') and r.get('code') for r in records)]
         if not eligible:
             return {'question': None, 'reason': 'No indexed source excerpts available. Check the committed main branch and supported file types.'}
+        if self.mode == 'ai_only' and len(self.turns) >= 8:
+            return {'question': None, 'reason': 'Planned evidence coverage completed.'}
         round_number = len(self.turns) // 2 if self.mode == 'copilot' else len(self.turns)
         index = eligible[round_number % len(eligible)]
         repo = self.repos[index]['name']
         functions = [r for r in self.indexes[index] if r['type'] in ('function', 'excerpt') and r.get('code')]
+        if self.mode == 'ai_only':
+            functions.sort(key=lambda r: behavior(r) is None)
         if not functions:
             return {'question': None, 'reason': 'No indexed source excerpts in this repository.'}
         item = functions[(round_number // len(eligible)) % len(functions)]
@@ -114,6 +120,12 @@ class HumanCopilot:
         context = {'job_description': self.job_text} if area == 'job_fit' and self.job_text else None
         if area == 'job_fit' and not self.job_text:
             area = 'understanding'
+        if self.mode == 'ai_only' and area == 'job_fit':
+            for candidate in functions:
+                fact = behavior(candidate)
+                if fact and any(requirement_matches(fact['label'], r['requirement']) for r in self.requirements):
+                    item = candidate
+                    break
         if self.mode == 'copilot' and len(self.turns) % 2 == 1:
             last = self.turns[-1]
             if last.get('source') and last['answer'].strip():
@@ -122,7 +134,19 @@ class HumanCopilot:
                 repo = self.repos[index]['name']
                 context = {'question': last['question'][:500], 'answer': last['answer'][:1200]}
                 area = 'understanding'
-        if self.llm is not None:
+        checkable = self.mode == 'ai_only' and (area == 'understanding' or area == 'job_fit' and
+            behavior(item) and any(requirement_matches(behavior(item)['label'], r['requirement'])
+                                   for r in self.requirements)) and behavior(item) is not None
+        if checkable:
+            fact = behavior(item)
+            if fact.get('topic'):
+                suffix = ' in relation to the job requirement' if area == 'job_fit' else ''
+                question = f"How does {item['name']} handle {fact['topic']}{suffix}?"
+                reason = 'Explain the cited data operation.'
+            else:
+                question = f"What operation is used in the returned expression of {item['name']}?"
+                reason = 'Explain the specific returned expression in the cited function.'
+        elif self.llm is not None:
             from .question_generator import suggest_question
             try:
                 draft = suggest_question(self.generator, [item], [t['question'] for t in self.turns],
@@ -146,7 +170,11 @@ class HumanCopilot:
             else:
                 question = f"How does {item['name']} work in {repo}?"
             reason = 'Discuss the cited implementation with the interviewer.'
+        if self.mode == 'ai_only' and ' '.join(question.split()).casefold() in {
+                ' '.join(t['question'].split()).casefold() for t in self.turns}:
+            return {'question': None, 'reason': 'No new distinct question is available in the plan.'}
         self._current_source, self._current_index = item, index
+        self._current_area, self._current_checkable = area, checkable
         self.current = {'question': question, 'reason': ' '.join(reason.split()), 'area': area,
                         'evidence': [code_reference(repo, item)]}
         if repo in self.project_names:
@@ -166,40 +194,83 @@ class HumanCopilot:
             raise TypeError('Answer must be text')
         quote = ' '.join(candidate_answer.split())[:160]
         matched = ' '.join(self.question.split()) == self.current['question']
-        self.turns.append({'question': self.question, 'answer': candidate_answer, 'quote': quote,
+        fact = (check_answer(self._current_source, candidate_answer)
+                if self._current_checkable and matched else None)
+        self.turns.append({'question': self.question, 'answer': candidate_answer,
+                           'quote': fact['quote'] if fact else quote, 'area': self._current_area,
+                           'checked': bool(fact), 'fact_label': fact['label'] if fact else None,
                            'source': self._current_source if matched else None,
                            'repo_index': self._current_index})
         del self.question
         self.current = None
-        result = {'assessment': 'Answer recorded for human review.', 'follow_up': None}
+        result = {'assessment': ('The described operation matches the cited expression.' if fact else
+                                 'Answer recorded; the available checks do not establish the claim.'), 'follow_up': None}
         if quote:
             result['evidence'] = [{'type': 'answer', 'turn': len(self.turns), 'quote': quote}]
         return result
 
     def notes(self):
         unclear = [{'text': 'Authorship and skill levels require human review.', 'evidence': []}]
+        verified = []
         for number, turn in enumerate(self.turns, 1):
             evidence = ([{'type': 'answer', 'turn': number, 'quote': turn['quote']}]
                         if turn['quote'] else [])
-            unclear.append({'text': f'Turn {number} was recorded for review.', 'evidence': evidence})
-        return {'verified': [], 'contradicted': [], 'unclear': unclear}
+            if turn['checked']:
+                repo = self.repos[turn['repo_index']]['name']
+                evidence.append(code_reference(repo, turn['source']))
+                verified.append({'text': f'Turn {number} describes a cited code operation.', 'evidence': evidence})
+            else:
+                unclear.append({'text': f'Turn {number} was recorded for review.', 'evidence': evidence})
+        return {'verified': verified, 'contradicted': [], 'unclear': unclear}
 
     def report(self):
+        checked = []
+        python_checked = []
+        for number, turn in enumerate(self.turns, 1):
+            if turn['checked']:
+                repo = self.repos[turn['repo_index']]['name']
+                pair = [{'type': 'answer', 'turn': number, 'quote': turn['quote']},
+                        code_reference(repo, turn['source'])]
+                checked.extend(pair)
+                if turn['source']['type'] == 'function' and turn['fact_label'] in (
+                        'add', 'subtract', 'multiply', 'divide', 'floor divide', 'remainder'):
+                    python_checked.extend(pair)
+        fit = []
+        for requirement in self.requirements:
+            evidence = [{'type': 'job_description', 'quote': requirement['quote']}]
+            level = None
+            # Only explicit Python arithmetic requirements are covered by this check.
+            if python_checked and re.search(r'\bpython\b', requirement['requirement'], re.I) and re.search(
+                    r'\b(arithmetic|calculations?|sums?)\b', requirement['requirement'], re.I):
+                level = 2
+                evidence.extend(python_checked[:2])
+            text = requirement['requirement']
+            if level is None:
+                for number, turn in enumerate(self.turns, 1):
+                    if not turn['checked'] or not requirement_matches(turn.get('fact_label'), text):
+                        continue
+                    repo = self.repos[turn['repo_index']]['name']
+                    level = 2
+                    evidence.extend([{'type': 'answer', 'turn': number, 'quote': turn['quote']},
+                                     code_reference(repo, turn['source'])])
+                    break
+            fit.append({'requirement': requirement['requirement'], 'level': level, 'evidence': evidence})
         return {'verdict': 'Inconclusive', 'evidence': [],
-                'summary': 'Human review required. No authorship verdict or skill level was inferred.',
+                'summary': ('Authorship remains inconclusive. ' +
+                            ('A cited operation was explained; other skills and requirements remain unassessed.'
+                             if checked else 'No supported operation was established; skill levels remain unknown.')),
                 'projects': [{'name': p['name'], 'repo': p['repo'], 'verdict': 'Inconclusive',
                               'evidence': p['refs']} for p in self.projects],
-                'skills': {k: {'level': None, 'evidence': []} for k in
-                           ('ownership', 'understanding', 'design_reasoning')},
-                'job_fit': [{'requirement': r['requirement'], 'level': None,
-                             'evidence': [{'type': 'job_description', 'quote': r['quote']}]}
-                            for r in self.requirements], 'heuristics': []}
+                'skills': {'ownership': {'level': None, 'evidence': []},
+                           'understanding': {'level': 2 if checked else None, 'evidence': checked[:4]},
+                           'design_reasoning': {'level': None, 'evidence': []}},
+                'job_fit': fit, 'heuristics': []}
 
     def rank(self, job_description, reports):
-        # A reviewer supplies the order explicitly. Never infer hiring rankings.
+        # An optional human-reviewed order overrides the contest evidence rubric.
         order_file = os.getenv('AI_INTERVIEWER_REVIEWED_ORDER')
         if not order_file:
-            raise ValueError('Human-reviewed candidate order is required for rank')
+            return rank_reports(reports)
         order = json.loads(Path(order_file).read_text(encoding='utf-8'))
         ids = [r['candidate'] for r in reports]
         if not isinstance(order, list) or len(order) != len(ids) or set(order) != set(ids):

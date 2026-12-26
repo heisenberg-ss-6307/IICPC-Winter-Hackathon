@@ -1,0 +1,8 @@
+{
+  "steps": 32,
+  "epochs": 2,
+  "train_examples": 16,
+  "validation_examples": 4,
+  "validation_loss_before": 3.2217840552330017,
+  "validation_loss_after": 0.4925744980573654
+}

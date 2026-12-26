@@ -1,0 +1,4 @@
+{"name": "split_lines", "code": "def split_lines(text):\n    return text.splitlines()", "area": "understanding", "question": "How does split_lines separate the input text?"}
+{"name": "recent", "code": "def recent(items, limit):\n    return items[-limit:] if limit else []", "area": "design_reasoning", "question": "Why does recent handle a zero limit separately?"}
+{"name": "group_names", "code": "def group_names(names):\n    groups = {}\n    for name in names:\n        groups.setdefault(name[0], []).append(name)\n    return groups", "area": "understanding", "question": "How does group_names choose each group?"}
+{"name": "make_labels", "code": "function makeLabels(xs) {\n return xs.filter(x => x.length > 0);\n}", "area": "ownership", "question": "Which part of makeLabels did you contribute?"}

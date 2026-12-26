@@ -1,0 +1,26 @@
+[
+  {
+    "version": "base",
+    "example": "split_lines",
+    "question": "What was the specific behavior or data flow observed in the split_lines function?",
+    "valid": true
+  },
+  {
+    "version": "base",
+    "example": "recent",
+    "question": "What was the trade-off in choosing to return items[-limit:] instead of items[:limit]?",
+    "valid": true
+  },
+  {
+    "version": "adapted",
+    "example": "split_lines",
+    "question": "How does split_lines handle empty lines?",
+    "valid": true
+  },
+  {
+    "version": "adapted",
+    "example": "recent",
+    "question": "Why does recent return the last limit items?",
+    "valid": true
+  }
+]
