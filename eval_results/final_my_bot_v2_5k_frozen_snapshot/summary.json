@@ -1,0 +1,5748 @@
+{
+  "metadata": {
+    "timestamp_utc": "2027-01-01T23:40:33.160332+00:00",
+    "kit": "E:\\IICPC-Winter-Hackathon\\engine-guillotine",
+    "bot_path": "E:\\IICPC-Winter-Hackathon\\engine-guillotine\\bots\\my_bot_v2.py",
+    "bot_sha256": "dcdf851376845b7ab753efa66b8ba8fdb8d52ddfda999b2b957226b48b8b5f95",
+    "snapshot_path": "E:\\IICPC-Winter-Hackathon\\engine-guillotine\\bots\\my_bot.py",
+    "snapshot_sha256": "7183d565794a910491d0737528b5dedae399d14e6492de08c347351149c9e3cb",
+    "matches_per_matchup": 5,
+    "match_hands": 1000,
+    "hands_per_matchup": 5000,
+    "seed_base": 20261230,
+    "bank_ms": 30000,
+    "time_model": "fixed 30s bank exposed; no wall-clock charging",
+    "workers": 1,
+    "archetypes": {
+      "frozen_snapshot": "Frozen Snapshot"
+    },
+    "elapsed_s": 221.64475680000032
+  },
+  "results": {
+    "frozen_snapshot": {
+      "matchup": "frozen_snapshot",
+      "label": "Frozen Snapshot",
+      "hands": 5000,
+      "total_chips": 1550,
+      "mean_chips": 0.31,
+      "std_chips": 619.2933944114634,
+      "se_chips": 8.758131174647618,
+      "bb_per_100": 1.55,
+      "se_bb_per_100": 43.79065587323809,
+      "ci95_low_chips": -16.855937102309333,
+      "ci95_high_chips": 17.47593710230933,
+      "illegal_actions": 0,
+      "exception_count": 0,
+      "exceptions": [],
+      "elapsed_s": 221.6414883999969,
+      "top20": [
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 242,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Ac",
+              "Kc"
+            ],
+            "b": [
+              "8s",
+              "8h"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ac",
+              "Kc"
+            ],
+            "b": [
+              "8s",
+              "8h"
+            ]
+          },
+          "board_dealt": [
+            "4s",
+            "9h",
+            "4c",
+            "3d",
+            "6h"
+          ],
+          "final_board": [
+            "4s",
+            "4c",
+            "3d",
+            "6h"
+          ],
+          "doomed_card": "9h",
+          "cut_card": "9h",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 1301584,
+            "b": 2569472
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 5000,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 20,
+                "b": 5000
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 20,
+                "b": 5000
+              },
+              "cost_to_call_before": 4980,
+              "to": 5000,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 5000,
+                "b": 5000
+              }
+            },
+            {
+              "order": 5,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 254,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "9d",
+              "Ts"
+            ],
+            "b": [
+              "5d",
+              "As"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "9d",
+              "Ts"
+            ],
+            "b": [
+              "As"
+            ]
+          },
+          "board_dealt": [
+            "2c",
+            "Ac",
+            "8h",
+            "6d",
+            "3h"
+          ],
+          "final_board": [
+            "2c",
+            "Ac",
+            "8h",
+            "6d",
+            "3h"
+          ],
+          "doomed_card": "Ac",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "5d"
+          },
+          "final_hand_type": {
+            "a": "High Card",
+            "b": "Pair"
+          },
+          "final_score": {
+            "a": 890997,
+            "b": 1930528
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "5d",
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 0,
+                "b": 4980
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 0,
+                "b": 4980
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 469,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "7c",
+              "3d"
+            ],
+            "b": [
+              "6h",
+              "4d"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "7c",
+              "3d"
+            ],
+            "b": [
+              "4d"
+            ]
+          },
+          "board_dealt": [
+            "8d",
+            "7d",
+            "Qd",
+            "Ks",
+            "6d"
+          ],
+          "final_board": [
+            "8d",
+            "7d",
+            "Qd",
+            "Ks",
+            "6d"
+          ],
+          "doomed_card": "Ks",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "6h"
+          },
+          "final_hand_type": {
+            "a": "Flush",
+            "b": "Flush"
+          },
+          "final_score": {
+            "a": 5994066,
+            "b": 5994067
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 40,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 0,
+                "b": 40
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 40
+              },
+              "cost_to_call_before": 40,
+              "to": 160,
+              "pot_after": 240,
+              "wager_after": {
+                "a": 160,
+                "b": 40
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 240,
+              "wager_before": {
+                "a": 160,
+                "b": 40
+              },
+              "cost_to_call_before": 120,
+              "to": 520,
+              "pot_after": 720,
+              "wager_after": {
+                "a": 160,
+                "b": 520
+              }
+            },
+            {
+              "order": 8,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 720,
+              "wager_before": {
+                "a": 160,
+                "b": 520
+              },
+              "cost_to_call_before": 360,
+              "to": 520,
+              "pot_after": 1080,
+              "wager_after": {
+                "a": 520,
+                "b": 520
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 1080,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 1080,
+              "pot_after": 2160,
+              "wager_after": {
+                "a": 0,
+                "b": 1080
+              }
+            },
+            {
+              "order": 10,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 2160,
+              "wager_before": {
+                "a": 0,
+                "b": 1080
+              },
+              "cost_to_call_before": 1080,
+              "to": 2538,
+              "pot_after": 4698,
+              "wager_after": {
+                "a": 2538,
+                "b": 1080
+              }
+            },
+            {
+              "order": 11,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 4698,
+              "wager_before": {
+                "a": 2538,
+                "b": 1080
+              },
+              "cost_to_call_before": 1458,
+              "to": 2538,
+              "pot_after": 6156,
+              "wager_after": {
+                "a": 2538,
+                "b": 2538
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 6156,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 6156,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 6156,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "6h",
+              "pot_after": 6156,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 14,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 6156,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 6156,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 15,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 6156,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 1922,
+              "pot_after": 8078,
+              "wager_after": {
+                "a": 1922,
+                "b": 0
+              }
+            },
+            {
+              "order": 16,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 8078,
+              "wager_before": {
+                "a": 1922,
+                "b": 0
+              },
+              "cost_to_call_before": 1922,
+              "to": 1922,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 1922,
+                "b": 1922
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 500,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Ah",
+              "As"
+            ],
+            "b": [
+              "Tc",
+              "6h"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ah",
+              "As"
+            ],
+            "b": [
+              "Tc",
+              "6h"
+            ]
+          },
+          "board_dealt": [
+            "Th",
+            "2s",
+            "6s",
+            "5d",
+            "Kc"
+          ],
+          "final_board": [
+            "Th",
+            "2s",
+            "6s",
+            "5d"
+          ],
+          "doomed_card": "Kc",
+          "cut_card": "Kc",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 1938752,
+            "b": 2708480
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "to": 80,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 80,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 80,
+                "b": 20
+              },
+              "cost_to_call_before": 60,
+              "to": 80,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 80,
+                "b": 80
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4920,
+              "pot_after": 5080,
+              "wager_after": {
+                "a": 4920,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5080,
+              "wager_before": {
+                "a": 4920,
+                "b": 0
+              },
+              "cost_to_call_before": 4920,
+              "to": 4920,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4920,
+                "b": 4920
+              }
+            },
+            {
+              "order": 8,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 503,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Qs",
+              "4h"
+            ],
+            "b": [
+              "4s",
+              "8d"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Qs",
+              "4h"
+            ],
+            "b": [
+              "4s",
+              "8d"
+            ]
+          },
+          "board_dealt": [
+            "8s",
+            "As",
+            "4c",
+            "Qh",
+            "8c"
+          ],
+          "final_board": [
+            "8s",
+            "4c",
+            "Qh",
+            "8c"
+          ],
+          "doomed_card": "As",
+          "cut_card": "As",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Full House"
+          },
+          "final_score": {
+            "a": 2847488,
+            "b": 6762496
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 0,
+                "b": 4980
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 0,
+                "b": 4980
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 548,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "2d",
+              "Ks"
+            ],
+            "b": [
+              "As",
+              "Ad"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ks"
+            ],
+            "b": [
+              "As",
+              "Ad"
+            ]
+          },
+          "board_dealt": [
+            "Tc",
+            "4h",
+            "Ah",
+            "6c",
+            "3d"
+          ],
+          "final_board": [
+            "Tc",
+            "4h",
+            "Ah",
+            "6c",
+            "3d"
+          ],
+          "doomed_card": "Ah",
+          "cut_card": null,
+          "sacrificed": {
+            "a": "2d",
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "High Card",
+            "b": "Trips"
+          },
+          "final_score": {
+            "a": 903507,
+            "b": 4035840
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "to": 5000,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 5000,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 5000,
+                "b": 20
+              },
+              "cost_to_call_before": 4980,
+              "to": 5000,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 5000,
+                "b": 5000
+              }
+            },
+            {
+              "order": 6,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "sacrifice",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "2d",
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 600,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "3c",
+              "Ts"
+            ],
+            "b": [
+              "Qc",
+              "2d"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "3c",
+              "Ts"
+            ],
+            "b": [
+              "Qc"
+            ]
+          },
+          "board_dealt": [
+            "Qs",
+            "5h",
+            "8d",
+            "4c",
+            "3h"
+          ],
+          "final_board": [
+            "Qs",
+            "5h",
+            "8d",
+            "4c",
+            "3h"
+          ],
+          "doomed_card": "Qs",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "2d"
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Pair"
+          },
+          "final_score": {
+            "a": 1227120,
+            "b": 1799216
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "2d",
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 0,
+                "b": 4980
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 0,
+                "b": 4980
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 631,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Ah",
+              "2c"
+            ],
+            "b": [
+              "Qc",
+              "9s"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ah",
+              "2c"
+            ],
+            "b": [
+              "Qc"
+            ]
+          },
+          "board_dealt": [
+            "8c",
+            "Ts",
+            "2h",
+            "6h",
+            "Qd"
+          ],
+          "final_board": [
+            "8c",
+            "Ts",
+            "2h",
+            "6h",
+            "Qd"
+          ],
+          "doomed_card": "Qd",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "9s"
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Pair"
+          },
+          "final_score": {
+            "a": 1170320,
+            "b": 1808208
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 80,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 80,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 80,
+                "b": 20
+              },
+              "cost_to_call_before": 60,
+              "to": 80,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 80,
+                "b": 80
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 72,
+              "pot_after": 232,
+              "wager_after": {
+                "a": 0,
+                "b": 72
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 232,
+              "wager_before": {
+                "a": 0,
+                "b": 72
+              },
+              "cost_to_call_before": 72,
+              "to": 72,
+              "pot_after": 304,
+              "wager_after": {
+                "a": 72,
+                "b": 72
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 304,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 304,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 304,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "9s",
+              "pot_after": 304,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 304,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4848,
+              "pot_after": 5152,
+              "wager_after": {
+                "a": 0,
+                "b": 4848
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5152,
+              "wager_before": {
+                "a": 0,
+                "b": 4848
+              },
+              "cost_to_call_before": 4848,
+              "to": 4848,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4848,
+                "b": 4848
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 563879509,
+          "match_index": 2,
+          "hand_no": 680,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "3c",
+              "3s"
+            ],
+            "b": [
+              "As",
+              "Js"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "3c",
+              "3s"
+            ],
+            "b": [
+              "As",
+              "Js"
+            ]
+          },
+          "board_dealt": [
+            "Qh",
+            "Jh",
+            "5s",
+            "8c",
+            "9d"
+          ],
+          "final_board": [
+            "Jh",
+            "5s",
+            "8c",
+            "9d"
+          ],
+          "doomed_card": "Qh",
+          "cut_card": "Qh",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Pair"
+          },
+          "final_score": {
+            "a": 1222768,
+            "b": 1759344
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 80,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 20,
+                "b": 80
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 20,
+                "b": 80
+              },
+              "cost_to_call_before": 60,
+              "to": 200,
+              "pot_after": 280,
+              "wager_after": {
+                "a": 200,
+                "b": 80
+              }
+            },
+            {
+              "order": 5,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 280,
+              "wager_before": {
+                "a": 200,
+                "b": 80
+              },
+              "cost_to_call_before": 120,
+              "to": 800,
+              "pot_after": 1000,
+              "wager_after": {
+                "a": 200,
+                "b": 800
+              }
+            },
+            {
+              "order": 6,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 1000,
+              "wager_before": {
+                "a": 200,
+                "b": 800
+              },
+              "cost_to_call_before": 600,
+              "to": 5000,
+              "pot_after": 5800,
+              "wager_after": {
+                "a": 5000,
+                "b": 800
+              }
+            },
+            {
+              "order": 7,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5800,
+              "wager_before": {
+                "a": 5000,
+                "b": 800
+              },
+              "cost_to_call_before": 4200,
+              "to": 5000,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 5000,
+                "b": 5000
+              }
+            },
+            {
+              "order": 8,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 3,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Js",
+              "Qs"
+            ],
+            "b": [
+              "5d",
+              "Tc"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Qs"
+            ],
+            "b": [
+              "5d",
+              "Tc"
+            ]
+          },
+          "board_dealt": [
+            "Qh",
+            "5h",
+            "6s",
+            "5s",
+            "4d"
+          ],
+          "final_board": [
+            "Qh",
+            "5h",
+            "6s",
+            "5s",
+            "4d"
+          ],
+          "doomed_card": "Qh",
+          "cut_card": null,
+          "sacrificed": {
+            "a": "Js",
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Trips"
+          },
+          "final_score": {
+            "a": 2835712,
+            "b": 3455232
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 20,
+              "pot_after": 60,
+              "wager_after": {
+                "a": 20,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 60,
+              "wager_before": {
+                "a": 20,
+                "b": 0
+              },
+              "cost_to_call_before": 20,
+              "to": 20,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4960,
+              "pot_after": 5040,
+              "wager_after": {
+                "a": 4960,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5040,
+              "wager_before": {
+                "a": 4960,
+                "b": 0
+              },
+              "cost_to_call_before": 4960,
+              "to": 4960,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4960,
+                "b": 4960
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "sacrifice",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "Js",
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 456,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Tc",
+              "As"
+            ],
+            "b": [
+              "2d",
+              "2c"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Tc",
+              "As"
+            ],
+            "b": [
+              "2d",
+              "2c"
+            ]
+          },
+          "board_dealt": [
+            "2s",
+            "Kd",
+            "Ts",
+            "2h",
+            "3h"
+          ],
+          "final_board": [
+            "2s",
+            "Ts",
+            "2h",
+            "3h"
+          ],
+          "doomed_card": "Kd",
+          "cut_card": "Kd",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Quads"
+          },
+          "final_score": {
+            "a": 2694400,
+            "b": 7442432
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "to": 50,
+              "pot_after": 70,
+              "wager_after": {
+                "a": 50,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 70,
+              "wager_before": {
+                "a": 50,
+                "b": 20
+              },
+              "cost_to_call_before": 30,
+              "to": 50,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 50,
+                "b": 50
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4950,
+              "pot_after": 5050,
+              "wager_after": {
+                "a": 0,
+                "b": 4950
+              }
+            },
+            {
+              "order": 8,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5050,
+              "wager_before": {
+                "a": 0,
+                "b": 4950
+              },
+              "cost_to_call_before": 4950,
+              "to": 4950,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4950,
+                "b": 4950
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 530,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Ad",
+              "Qh"
+            ],
+            "b": [
+              "Jc",
+              "9d"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ad",
+              "Qh"
+            ],
+            "b": [
+              "Jc"
+            ]
+          },
+          "board_dealt": [
+            "Jh",
+            "8h",
+            "2h",
+            "Td",
+            "Tc"
+          ],
+          "final_board": [
+            "Jh",
+            "8h",
+            "2h",
+            "Td",
+            "Tc"
+          ],
+          "doomed_card": "Jh",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "9d"
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 1694624,
+            "b": 2791168
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 50,
+              "pot_after": 70,
+              "wager_after": {
+                "a": 20,
+                "b": 50
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 70,
+              "wager_before": {
+                "a": 20,
+                "b": 50
+              },
+              "cost_to_call_before": 30,
+              "to": 50,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 50,
+                "b": 50
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 100,
+              "pot_after": 200,
+              "wager_after": {
+                "a": 0,
+                "b": 100
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 200,
+              "wager_before": {
+                "a": 0,
+                "b": 100
+              },
+              "cost_to_call_before": 100,
+              "to": 100,
+              "pot_after": 300,
+              "wager_after": {
+                "a": 100,
+                "b": 100
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 300,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 300,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 300,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "9d",
+              "pot_after": 300,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 300,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 300,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 300,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4850,
+              "pot_after": 5150,
+              "wager_after": {
+                "a": 0,
+                "b": 4850
+              }
+            },
+            {
+              "order": 14,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5150,
+              "wager_before": {
+                "a": 0,
+                "b": 4850
+              },
+              "cost_to_call_before": 4850,
+              "to": 4850,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4850,
+                "b": 4850
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 704,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Ad",
+              "Th"
+            ],
+            "b": [
+              "Qs",
+              "9c"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ad",
+              "Th"
+            ],
+            "b": [
+              "Qs",
+              "9c"
+            ]
+          },
+          "board_dealt": [
+            "Jd",
+            "8s",
+            "Tc",
+            "Ah",
+            "4s"
+          ],
+          "final_board": [
+            "Jd",
+            "8s",
+            "Tc",
+            "4s"
+          ],
+          "doomed_card": "Ah",
+          "cut_card": "Ah",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Straight"
+          },
+          "final_score": {
+            "a": 1694320,
+            "b": 4915200
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 4980,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 4980,
+                "b": 0
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 822,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "5h",
+              "6s"
+            ],
+            "b": [
+              "Td",
+              "Js"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "5h",
+              "6s"
+            ],
+            "b": [
+              "Td",
+              "Js"
+            ]
+          },
+          "board_dealt": [
+            "Th",
+            "5c",
+            "Kh",
+            "6h",
+            "Jd"
+          ],
+          "final_board": [
+            "Th",
+            "5c",
+            "6h",
+            "Jd"
+          ],
+          "doomed_card": "Kh",
+          "cut_card": "Kh",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 2443776,
+            "b": 2790656
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 0,
+                "b": 4980
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 0,
+                "b": 4980
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1023208486,
+          "match_index": 4,
+          "hand_no": 904,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "2h",
+              "Kd"
+            ],
+            "b": [
+              "Qc",
+              "9c"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "2h",
+              "Kd"
+            ],
+            "b": [
+              "Qc",
+              "9c"
+            ]
+          },
+          "board_dealt": [
+            "8c",
+            "Ac",
+            "2c",
+            "Kc",
+            "7h"
+          ],
+          "final_board": [
+            "8c",
+            "2c",
+            "Kc",
+            "7h"
+          ],
+          "doomed_card": "Ac",
+          "cut_card": "Ac",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Flush"
+          },
+          "final_score": {
+            "a": 2889472,
+            "b": 6076529
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 50,
+              "pot_after": 70,
+              "wager_after": {
+                "a": 20,
+                "b": 50
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 70,
+              "wager_before": {
+                "a": 20,
+                "b": 50
+              },
+              "cost_to_call_before": 30,
+              "to": 50,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 50,
+                "b": 50
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 45,
+              "pot_after": 145,
+              "wager_after": {
+                "a": 0,
+                "b": 45
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 145,
+              "wager_before": {
+                "a": 0,
+                "b": 45
+              },
+              "cost_to_call_before": 45,
+              "to": 45,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 45,
+                "b": 45
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 190,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 190,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4905,
+              "pot_after": 5095,
+              "wager_after": {
+                "a": 0,
+                "b": 4905
+              }
+            },
+            {
+              "order": 14,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5095,
+              "wager_before": {
+                "a": 0,
+                "b": 4905
+              },
+              "cost_to_call_before": 4905,
+              "to": 4905,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4905,
+                "b": 4905
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1735949097,
+          "match_index": 0,
+          "hand_no": 297,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "As",
+              "Ks"
+            ],
+            "b": [
+              "9s",
+              "Kh"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Ks"
+            ],
+            "b": [
+              "9s",
+              "Kh"
+            ]
+          },
+          "board_dealt": [
+            "9h",
+            "Kc",
+            "4c",
+            "5h",
+            "2d"
+          ],
+          "final_board": [
+            "9h",
+            "Kc",
+            "4c",
+            "5h",
+            "2d"
+          ],
+          "doomed_card": "Kc",
+          "cut_card": null,
+          "sacrificed": {
+            "a": "As",
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 1868848,
+            "b": 2917376
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4980,
+              "pot_after": 5020,
+              "wager_after": {
+                "a": 4980,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 5020,
+              "wager_before": {
+                "a": 4980,
+                "b": 0
+              },
+              "cost_to_call_before": 4980,
+              "to": 4980,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4980,
+                "b": 4980
+              }
+            },
+            {
+              "order": 8,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "sacrifice",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "As",
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1735949097,
+          "match_index": 0,
+          "hand_no": 332,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Js",
+              "Qs"
+            ],
+            "b": [
+              "As",
+              "Td"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Js",
+              "Qs"
+            ],
+            "b": [
+              "As",
+              "Td"
+            ]
+          },
+          "board_dealt": [
+            "7s",
+            "Qh",
+            "Ac",
+            "Ad",
+            "Tc"
+          ],
+          "final_board": [
+            "7s",
+            "Qh",
+            "Ad",
+            "Tc"
+          ],
+          "doomed_card": "Ac",
+          "cut_card": "Ac",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 1825424,
+            "b": 2988800
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 0,
+                "b": 10
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 0,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 20,
+                "b": 10
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 20,
+                "b": 10
+              },
+              "cost_to_call_before": 10,
+              "to": 80,
+              "pot_after": 100,
+              "wager_after": {
+                "a": 20,
+                "b": 80
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 100,
+              "wager_before": {
+                "a": 20,
+                "b": 80
+              },
+              "cost_to_call_before": 60,
+              "to": 80,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 80,
+                "b": 80
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 160,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 160,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 72,
+              "pot_after": 232,
+              "wager_after": {
+                "a": 0,
+                "b": 72
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 232,
+              "wager_before": {
+                "a": 0,
+                "b": 72
+              },
+              "cost_to_call_before": 72,
+              "to": 376,
+              "pot_after": 608,
+              "wager_after": {
+                "a": 376,
+                "b": 72
+              }
+            },
+            {
+              "order": 8,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 608,
+              "wager_before": {
+                "a": 376,
+                "b": 72
+              },
+              "cost_to_call_before": 304,
+              "to": 1288,
+              "pot_after": 1824,
+              "wager_after": {
+                "a": 376,
+                "b": 1288
+              }
+            },
+            {
+              "order": 9,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 1824,
+              "wager_before": {
+                "a": 376,
+                "b": 1288
+              },
+              "cost_to_call_before": 912,
+              "to": 1288,
+              "pot_after": 2736,
+              "wager_after": {
+                "a": 1288,
+                "b": 1288
+              }
+            },
+            {
+              "order": 10,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 2736,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 3632,
+              "pot_after": 6368,
+              "wager_after": {
+                "a": 3632,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 6368,
+              "wager_before": {
+                "a": 3632,
+                "b": 0
+              },
+              "cost_to_call_before": 3632,
+              "to": 3632,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 3632,
+                "b": 3632
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 10000,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1735949097,
+          "match_index": 0,
+          "hand_no": 651,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "Js",
+              "Kc"
+            ],
+            "b": [
+              "Ad",
+              "4h"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "Js",
+              "Kc"
+            ],
+            "b": [
+              "4h"
+            ]
+          },
+          "board_dealt": [
+            "4c",
+            "4d",
+            "3c",
+            "Jh",
+            "Ts"
+          ],
+          "final_board": [
+            "4c",
+            "4d",
+            "3c",
+            "Jh",
+            "Ts"
+          ],
+          "doomed_card": "Jh",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "Ad"
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Trips"
+          },
+          "final_score": {
+            "a": 2767872,
+            "b": 3385600
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 20,
+              "pot_after": 60,
+              "wager_after": {
+                "a": 20,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 60,
+              "wager_before": {
+                "a": 20,
+                "b": 0
+              },
+              "cost_to_call_before": 20,
+              "to": 20,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "Ad",
+              "pot_after": 80,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4960,
+              "pot_after": 5040,
+              "wager_after": {
+                "a": 0,
+                "b": 4960
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5040,
+              "wager_before": {
+                "a": 0,
+                "b": 4960
+              },
+              "cost_to_call_before": 4960,
+              "to": 4960,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4960,
+                "b": 4960
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1735949097,
+          "match_index": 0,
+          "hand_no": 717,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "9d",
+              "6c"
+            ],
+            "b": [
+              "4c",
+              "Qc"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "9d",
+              "6c"
+            ],
+            "b": [
+              "4c",
+              "Qc"
+            ]
+          },
+          "board_dealt": [
+            "4h",
+            "9s",
+            "Ks",
+            "Qs",
+            "6h"
+          ],
+          "final_board": [
+            "4h",
+            "9s",
+            "Qs",
+            "6h"
+          ],
+          "doomed_card": "Ks",
+          "cut_card": "Ks",
+          "sacrificed": {
+            "a": null,
+            "b": null
+          },
+          "final_hand_type": {
+            "a": "Two Pair",
+            "b": "Two Pair"
+          },
+          "final_score": {
+            "a": 2644736,
+            "b": 2832384
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 40,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 40,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 40,
+                "b": 0
+              },
+              "cost_to_call_before": 40,
+              "to": 40,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 40,
+                "b": 40
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "keep",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4940,
+              "pot_after": 5060,
+              "wager_after": {
+                "a": 0,
+                "b": 4940
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5060,
+              "wager_before": {
+                "a": 0,
+                "b": 4940
+              },
+              "cost_to_call_before": 4940,
+              "to": 4940,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4940,
+                "b": 4940
+              }
+            }
+          ]
+        },
+        {
+          "matchup": "frozen_snapshot",
+          "matchup_label": "Frozen Snapshot",
+          "match_seed": 1769475160,
+          "match_index": 1,
+          "hand_no": 117,
+          "payoff": -5000,
+          "net": {
+            "a": -5000,
+            "b": 5000
+          },
+          "showdown": true,
+          "dealt": {
+            "a": [
+              "5s",
+              "8d"
+            ],
+            "b": [
+              "3d",
+              "Ac"
+            ]
+          },
+          "final_holes": {
+            "a": [
+              "5s",
+              "8d"
+            ],
+            "b": [
+              "Ac"
+            ]
+          },
+          "board_dealt": [
+            "5d",
+            "Kh",
+            "2s",
+            "Qc",
+            "Ad"
+          ],
+          "final_board": [
+            "5d",
+            "Kh",
+            "2s",
+            "Qc",
+            "Ad"
+          ],
+          "doomed_card": "Ad",
+          "cut_card": null,
+          "sacrificed": {
+            "a": null,
+            "b": "3d"
+          },
+          "final_hand_type": {
+            "a": "Pair",
+            "b": "Pair"
+          },
+          "final_score": {
+            "a": 1367216,
+            "b": 1952576
+          },
+          "history": [
+            {
+              "order": 1,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "blind",
+              "pot_before": 0,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 10,
+              "pot_after": 10,
+              "wager_after": {
+                "a": 10,
+                "b": 0
+              }
+            },
+            {
+              "order": 2,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "blind",
+              "pot_before": 10,
+              "wager_before": {
+                "a": 10,
+                "b": 0
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 30,
+              "wager_after": {
+                "a": 10,
+                "b": 20
+              }
+            },
+            {
+              "order": 3,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 30,
+              "wager_before": {
+                "a": 10,
+                "b": 20
+              },
+              "cost_to_call_before": 10,
+              "to": 20,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 4,
+              "street": 0,
+              "street_name": "pre-flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 20,
+                "b": 20
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 20,
+                "b": 20
+              }
+            },
+            {
+              "order": 5,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 40,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 6,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "raise",
+              "pot_before": 40,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 40,
+              "pot_after": 80,
+              "wager_after": {
+                "a": 40,
+                "b": 0
+              }
+            },
+            {
+              "order": 7,
+              "street": 3,
+              "street_name": "flop",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "call",
+              "pot_before": 80,
+              "wager_before": {
+                "a": 40,
+                "b": 0
+              },
+              "cost_to_call_before": 40,
+              "to": 40,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 40,
+                "b": 40
+              }
+            },
+            {
+              "order": 8,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "check",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 9,
+              "street": 4,
+              "street_name": "turn",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "check",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 10,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "keep",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 11,
+              "street": 5,
+              "street_name": "guillotine",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "sacrifice",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "card": "3d",
+              "pot_after": 120,
+              "wager_after": {
+                "a": 0,
+                "b": 0
+              }
+            },
+            {
+              "order": 12,
+              "street": 5,
+              "street_name": "river",
+              "seat": "b",
+              "actor": "opponent",
+              "action": "raise",
+              "pot_before": 120,
+              "wager_before": {
+                "a": 0,
+                "b": 0
+              },
+              "cost_to_call_before": 0,
+              "to": 4940,
+              "pot_after": 5060,
+              "wager_after": {
+                "a": 0,
+                "b": 4940
+              }
+            },
+            {
+              "order": 13,
+              "street": 5,
+              "street_name": "river",
+              "seat": "a",
+              "actor": "candidate",
+              "action": "call",
+              "pot_before": 5060,
+              "wager_before": {
+                "a": 0,
+                "b": 4940
+              },
+              "cost_to_call_before": 4940,
+              "to": 4940,
+              "pot_after": 10000,
+              "wager_after": {
+                "a": 4940,
+                "b": 4940
+              }
+            }
+          ]
+        }
+      ],
+      "match_seeds": [
+        1735949097,
+        1769475160,
+        563879509,
+        2014362401,
+        1023208486
+      ],
+      "top20_file": "top20_frozen_snapshot.txt"
+    }
+  },
+  "global_top20_file": "top20_losing_hands.txt"
+}
