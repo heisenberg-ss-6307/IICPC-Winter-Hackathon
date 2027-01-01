@@ -22,3 +22,13 @@ class PromptTests(unittest.TestCase):
         self.assertIn('trade-off', result['question'])
         self.assertIn('Do not repeat', model.messages[0]['content'])
         self.assertEqual(json.loads(model.messages[1]['content'])['area'], 'design_reasoning')
+
+    def test_reason_is_collapsed_to_one_line(self):
+        class Model:
+            def generate(self, messages, max_new_tokens):
+                return json.dumps({'question': 'How does add combine inputs?',
+                                   'reason': 'First line.\nSecond   line.', 'evidence_id': 0})
+        evidence = [{'type': 'function', 'path': 'a.py', 'name': 'add', 'start_line': 1,
+                     'end_line': 2, 'code': 'def add(a, b):\n    return a+b'}]
+        result = suggest_question(Model(), evidence)
+        self.assertEqual(result['reason'], 'First line. Second line.')

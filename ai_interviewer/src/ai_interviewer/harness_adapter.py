@@ -6,7 +6,9 @@ import re
 
 from .assessment import behavior, check_answer, rank_reports, requirement_matches
 from .committed_evidence import build_committed_index
-from .document_extract import extract_projects, extract_requirements
+from .document_extract import (extract_projects, extract_requirements, find_skill_gaps,
+                               gap_evidence)
+from .retriever import BM25, rank_claims, requirements_query
 from .timed_generator import TimedGenerator
 
 
@@ -28,17 +30,25 @@ class HumanCopilot:
         self.turns = []
         self.session = None
         self.current = None
+        self.gaps = []
 
     def start(self, resume, repos, job_description, build_results, mode):
         if mode not in ('copilot', 'ai_only'):
             raise ValueError('Unknown interview mode')
         self.projects, self.turns = [], []
         self.session = self.current = None
+        self.gaps = []
         if hasattr(self, 'question'):
             del self.question
         self.repos = list(repos)
-        builds = {b['repo']: b['status'] for b in build_results}
-        self.indexes = [build_committed_index(r['path']) for r in self.repos]
+        builds = {b.get('repo'): b.get('status', 'unknown')
+                  for b in build_results if isinstance(b, dict)}
+        self.indexes = []
+        for repo in self.repos:
+            try:
+                self.indexes.append(build_committed_index(repo.get('path') if isinstance(repo, dict) else None))
+            except (OSError, TypeError, ValueError):
+                self.indexes.append([])
         self.mode = mode
         job_path = job_description.get('path') if isinstance(job_description, dict) else None
         job_full = Path(job_path).read_text(encoding='utf-8', errors='replace') if job_path else ''
@@ -46,6 +56,17 @@ class HumanCopilot:
         self.requirements = extract_requirements(job_full)
         resume_path = resume.get('text_path') if isinstance(resume, dict) else None
         resume_text = Path(resume_path).read_text(encoding='utf-8', errors='replace') if resume_path else ''
+        records = [record for index in self.indexes for record in index]
+        self.gaps = find_skill_gaps(resume_text, self.requirements, records)
+        if self.gaps:
+            claim_scores = {(claim.get('skill'), claim.get('claim')): score
+                            for claim, score in rank_claims(
+                                [{'skill': gap['skill'], 'claim': gap['claim']} for gap in self.gaps],
+                                self.requirements)}
+            self.gaps.sort(key=lambda gap: (
+                gap['requirement'] is None,
+                gap['status'] != 'missing',
+                -claim_scores.get((gap['skill'], gap['claim']), 0.0)))
         extracted = extract_projects(resume_text, self.repos)
         if not extracted:
             extracted = [{'name': r['name'], 'repo': r['name'], 'claims': []} for r in self.repos]
@@ -78,12 +99,18 @@ class HumanCopilot:
                                  f"{functions[0]['path']}:{functions[0]['start_line']}.",
                                  'evidence': refs}] if refs else []),
             })
-        brief = {'summary': 'Repository index prepared. Resume claims and job fit require human review.',
+        gap_skills = list(dict.fromkeys(gap['skill'] for gap in self.gaps))
+        summary = 'Repository index prepared. Resume claims and job fit require human review.'
+        if gap_skills:
+            summary += ' Resume-to-code gaps to probe: ' + ', '.join(gap_skills[:4]) + '.'
+        job_focus = ('Probe resume-to-code gaps for ' + ', '.join(gap_skills[:4]) + '.'
+                     if gap_skills else 'Discuss a relevant job requirement.')
+        brief = {'summary': summary,
                 'projects': projects,
-                'plan': [{'area': 'ownership', 'focus': 'Ask which parts the candidate contributed.'},
-                         {'area': 'understanding', 'focus': 'Discuss a concrete implementation.'},
-                         {'area': 'design_reasoning', 'focus': 'Discuss design choices and trade-offs.'},
-                         {'area': 'job_fit', 'focus': 'Discuss a relevant job requirement.'}]}
+                'plan': [{'area': 'ownership', 'focus': 'Ask which specific parts the candidate designed or wrote.'},
+                         {'area': 'understanding', 'focus': 'Probe behavior, invariants, and edge cases in the cited code.'},
+                         {'area': 'design_reasoning', 'focus': 'Discuss design trade-offs, alternatives, and failure modes.'},
+                         {'area': 'job_fit', 'focus': job_focus}]}
         # The protocol gives start a longer budget than suggest. Optionally
         # prepare the opening question here for slower CPU installations.
         if self.llm is not None and (self.prewarm or os.environ.get('AI_INTERVIEWER_PREWARM') == '1'):
@@ -94,6 +121,48 @@ class HumanCopilot:
             finally:
                 self.generator = timed
         return brief
+
+    def _requirements_query(self):
+        return requirements_query(self.requirements) or self.job_text
+
+    def _all_functions(self):
+        return [(index, record) for index, records in enumerate(self.indexes)
+                for record in records
+                if record.get('type') in ('function', 'excerpt') and record.get('code')]
+
+    def _ranked_functions(self, query):
+        functions = self._all_functions()
+        if not functions or not isinstance(query, str) or not query.strip():
+            return []
+        documents = [' '.join(str(record.get(key, '') or '') for key in
+                              ('name', 'path', 'language', 'code'))
+                     for _, record in functions]
+        return [(functions[i][0], functions[i][1], score)
+                for i, score in BM25(documents).rank(query) if score > 0]
+
+    def _retrieve_function(self, query, area):
+        ranked = self._ranked_functions(query)
+        if not ranked:
+            return None
+        for index, record, score in ranked:
+            if not any(turn.get('source') == record for turn in self.turns):
+                return index, record, score
+        offset = sum(1 for turn in self.turns if turn.get('area') == area)
+        return ranked[offset % len(ranked)]
+
+    def _requirement_function(self, query, preferred):
+        candidates = list(self._ranked_functions(query))
+        if preferred is not None and not any(record is preferred[1] for _, record, _ in candidates):
+            candidates.append(preferred)
+        for index, record in self._all_functions():
+            if not any(record is existing for _, existing, _ in candidates):
+                candidates.append((index, record, 0.0))
+        for index, record, score in candidates:
+            fact = behavior(record)
+            if fact and any(requirement_matches(fact['label'], required['requirement'])
+                            for required in self.requirements):
+                return index, record, score
+        return preferred
 
     def suggest(self):
         if self.current is not None:
@@ -117,15 +186,10 @@ class HumanCopilot:
         item = functions[(round_number // len(eligible)) % len(functions)]
         areas = ('ownership', 'understanding', 'design_reasoning', 'job_fit')
         area = areas[round_number % len(areas)]
-        context = {'job_description': self.job_text} if area == 'job_fit' and self.job_text else None
+        context = None
         if area == 'job_fit' and not self.job_text:
             area = 'understanding'
-        if self.mode == 'ai_only' and area == 'job_fit':
-            for candidate in functions:
-                fact = behavior(candidate)
-                if fact and any(requirement_matches(fact['label'], r['requirement']) for r in self.requirements):
-                    item = candidate
-                    break
+        followup = False
         if self.mode == 'copilot' and len(self.turns) % 2 == 1:
             last = self.turns[-1]
             if last.get('source') and last['answer'].strip():
@@ -134,9 +198,42 @@ class HumanCopilot:
                 repo = self.repos[index]['name']
                 context = {'question': last['question'][:500], 'answer': last['answer'][:1200]}
                 area = 'understanding'
-        checkable = self.mode == 'ai_only' and (area == 'understanding' or area == 'job_fit' and
-            behavior(item) and any(requirement_matches(behavior(item)['label'], r['requirement'])
-                                   for r in self.requirements)) and behavior(item) is not None
+                followup = True
+        gap = None
+        query = self._requirements_query()
+        if not followup:
+            if area == 'job_fit':
+                if self.gaps:
+                    prior_fit = sum(1 for turn in self.turns if turn.get('area') == 'job_fit')
+                    gap = self.gaps[prior_fit % len(self.gaps)]
+                    gap_query = ' '.join(part for part in
+                                         (gap.get('requirement'), gap['skill'], gap['claim']) if part)
+                    picked = self._retrieve_function(gap_query, area)
+                    if picked is not None:
+                        index, item, _ = picked
+                        repo = self.repos[index]['name']
+                    context = {'job_description': self.job_text,
+                               'gap': {'skill': gap['skill'], 'resume_claim': gap['claim'],
+                                       'requirement': gap['requirement'], 'code_status': gap['status']}}
+                else:
+                    context = {'job_description': self.job_text} if self.job_text else None
+                    picked = self._retrieve_function(query, area)
+                    if self.mode == 'ai_only':
+                        picked = self._requirement_function(query, picked)
+                    if picked is not None:
+                        index, item, _ = picked
+                        repo = self.repos[index]['name']
+            elif self.mode == 'ai_only' and area == 'understanding' and behavior(item) is not None:
+                pass
+            else:
+                picked = self._retrieve_function(query, area)
+                if picked is not None:
+                    index, item, _ = picked
+                    repo = self.repos[index]['name']
+        checkable = gap is None and self.mode == 'ai_only' and (
+            area == 'understanding' or area == 'job_fit' and behavior(item) and
+            any(requirement_matches(behavior(item)['label'], r['requirement'])
+                for r in self.requirements)) and behavior(item) is not None
         if checkable:
             fact = behavior(item)
             if fact.get('topic'):
@@ -146,37 +243,68 @@ class HumanCopilot:
             else:
                 question = f"What operation is used in the returned expression of {item['name']}?"
                 reason = 'Explain the specific returned expression in the cited function.'
+        elif gap is not None:
+            requirement = (gap.get('requirement') or '').strip().rstrip('.')
+            clause = f" while the role requires: {requirement}" if requirement else ''
+            detail = 'little' if gap['status'] == 'thin' else 'no'
+            gap_question = (f"Your resume claims {gap['skill']} experience{clause}, but committed {repo} "
+                            f"code shows {detail} {gap['skill']} use. What concrete work in {item['name']} "
+                            f"best demonstrates your {gap['skill']} ability?")
+            gap_reason = f"Probe resume-to-code gap for {gap['skill']} against the requirement."
+            if self.llm is not None:
+                from .question_generator import suggest_question
+                try:
+                    draft = suggest_question(self.generator, [item], [t['question'] for t in self.turns],
+                                             context=context, area=area)
+                    if draft.get('fallback'):
+                        question, reason = gap_question, gap_reason
+                    else:
+                        question, reason = draft['question'], draft['reason']
+                except ValueError:
+                    question, reason = gap_question, gap_reason
+                except TimeoutError:
+                    question, reason = gap_question, gap_reason
+            else:
+                question, reason = gap_question, gap_reason
         elif self.llm is not None:
             from .question_generator import suggest_question
+            fallback = (f"What behavior or edge case does {item['name']} in {item['path']} handle, and why?"
+                        if area != 'ownership' else
+                        f"Which specific parts of {item['name']} in {item['path']} did you design or write?")
             try:
                 draft = suggest_question(self.generator, [item], [t['question'] for t in self.turns],
                                          context=context, area=area)
                 question, reason = draft['question'], draft['reason']
             except ValueError:
-                question = f"How does {item['name']} work in {item['path']}?"
+                question = fallback
                 reason = 'Model output failed validation. This question refers to the cited definition.'
             except TimeoutError:
-                question = f"How does {item['name']} work in {item['path']}?"
+                question = fallback
                 reason = 'Model exceeded the time budget. This question refers to the cited definition.'
         else:
             if context and 'answer' in context:
-                question = f"Could you expand on the behavior of {item['name']} in {item['path']}?"
+                question = (f"How would you extend the approach in {item['name']} to a new edge case, "
+                            'and what would change?')
             elif area == 'ownership':
-                question = f"What was your contribution to {item['name']} in {repo}?"
+                question = f"Which specific parts of {item['name']} in {repo} did you design or write?"
             elif area == 'design_reasoning':
-                question = f"What design trade-offs do you see in {item['name']}?"
+                question = (f"What trade-off does {item['name']} make, and what alternative would you consider?")
             elif area == 'job_fit':
-                question = f"Which job requirement, if any, relates to {item['name']} and how?"
+                question = (f"How does {item['name']} demonstrate the job requirements, and where are its limits?")
             else:
-                question = f"How does {item['name']} work in {repo}?"
+                question = (f"What behavior or edge case does {item['name']} handle, and why does it matter?")
             reason = 'Discuss the cited implementation with the interviewer.'
         if self.mode == 'ai_only' and ' '.join(question.split()).casefold() in {
                 ' '.join(t['question'].split()).casefold() for t in self.turns}:
             return {'question': None, 'reason': 'No new distinct question is available in the plan.'}
         self._current_source, self._current_index = item, index
         self._current_area, self._current_checkable = area, checkable
-        self.current = {'question': question, 'reason': ' '.join(reason.split()), 'area': area,
-                        'evidence': [code_reference(repo, item)]}
+        self._current_gap = gap
+        evidence = [code_reference(repo, item)]
+        if gap is not None:
+            evidence.extend(gap_evidence(gap))
+        self.current = {'question': ' '.join(question.split()), 'reason': ' '.join(reason.split()),
+                        'area': area, 'evidence': evidence}
         if repo in self.project_names:
             self.current['project'] = self.project_names[repo]
         return dict(self.current)
@@ -211,6 +339,10 @@ class HumanCopilot:
 
     def notes(self):
         unclear = [{'text': 'Authorship and skill levels require human review.', 'evidence': []}]
+        for gap in self.gaps:
+            unclear.append({'text': (f"Resume claims {gap['skill']}, but committed code is "
+                                     f"{gap['status']} for that skill; probe with the candidate."),
+                            'evidence': gap_evidence(gap)})
         verified = []
         for number, turn in enumerate(self.turns, 1):
             evidence = ([{'type': 'answer', 'turn': number, 'quote': turn['quote']}]
@@ -238,6 +370,10 @@ class HumanCopilot:
         fit = []
         for requirement in self.requirements:
             evidence = [{'type': 'job_description', 'quote': requirement['quote']}]
+            for gap in self.gaps:
+                if gap.get('requirement') == requirement['requirement'] and gap.get('claim'):
+                    evidence.append({'type': 'resume', 'quote': gap['claim']})
+                    break
             level = None
             # Only explicit Python arithmetic requirements are covered by this check.
             if python_checked and re.search(r'\bpython\b', requirement['requirement'], re.I) and re.search(

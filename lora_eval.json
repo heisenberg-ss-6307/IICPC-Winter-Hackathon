@@ -1,26 +1,1977 @@
-[
-  {
-    "version": "base",
-    "example": "split_lines",
-    "question": "What was the specific behavior or data flow observed in the split_lines function?",
-    "valid": true
+{
+  "validation_examples": 32,
+  "mode": "single_excerpt",
+  "single_excerpt": true,
+  "decoding": "greedy",
+  "grounding_evaluation": "sole_cited_excerpt",
+  "latency_budget_s": 14.0,
+  "summary": {
+    "base": {
+      "examples": 32,
+      "valid": 32,
+      "valid_rate": 1.0,
+      "schema_pass": 32,
+      "schema_rate": 1.0,
+      "grounded_pass": 29,
+      "grounded_rate": 0.9062,
+      "evidence_id_pass": 32,
+      "evidence_id_accuracy": 1.0,
+      "fallback_pass": 1,
+      "fallback_rate": 0.0312,
+      "guard_fallback": 1,
+      "guard_fallback_rate": 0.0312,
+      "generic_rejected": 0,
+      "generic_rejection_rate": 0.0,
+      "latency": {
+        "p50_s": 23.92,
+        "p95_s": 34.6138,
+        "max_s": 35.7169,
+        "budget_s": 14.0,
+        "within_budget": false
+      },
+      "generation_latency": {
+        "p50_s": 23.9153,
+        "p95_s": 34.6068,
+        "max_s": 35.7138,
+        "budget_s": 14.0,
+        "within_budget": false
+      }
+    },
+    "adapted": {
+      "examples": 32,
+      "valid": 32,
+      "valid_rate": 1.0,
+      "schema_pass": 32,
+      "schema_rate": 1.0,
+      "grounded_pass": 32,
+      "grounded_rate": 1.0,
+      "evidence_id_pass": 32,
+      "evidence_id_accuracy": 1.0,
+      "fallback_pass": 0,
+      "fallback_rate": 0.0,
+      "guard_fallback": 0,
+      "guard_fallback_rate": 0.0,
+      "generic_rejected": 0,
+      "generic_rejection_rate": 0.0,
+      "latency": {
+        "p50_s": 15.4739,
+        "p95_s": 17.4535,
+        "max_s": 18.4715,
+        "budget_s": 14.0,
+        "within_budget": false
+      },
+      "generation_latency": {
+        "p50_s": 15.4725,
+        "p95_s": 17.4488,
+        "max_s": 18.4669,
+        "budget_s": 14.0,
+        "within_budget": false
+      }
+    }
   },
-  {
-    "version": "base",
-    "example": "recent",
-    "question": "What was the trade-off in choosing to return items[-limit:] instead of items[:limit]?",
-    "valid": true
+  "remaining_failures": {
+    "base": [
+      {
+        "example": "WorkerPool.Submit",
+        "area": "ownership",
+        "reasons": [
+          "raw_question_not_grounded",
+          "guard_fallback"
+        ],
+        "raw_question": "Which specific branch or component of the symbol did you design or write?",
+        "raw_reason": "The symbol represents a worker pool with a submit method that handles job submission, error handling, and cancellation.",
+        "raw_evidence_id": 0
+      },
+      {
+        "example": "load_environment",
+        "area": "job_fit",
+        "reasons": [
+          "raw_question_not_grounded"
+        ],
+        "raw_question": "What behavior in the code demonstrates a requirement for handling environment variables with case sensitivity?",
+        "raw_reason": "The code correctly handles environment variables with case sensitivity by checking the case of the key in the defaults dictionary.",
+        "raw_evidence_id": 0
+      },
+      {
+        "example": "WriteAudit",
+        "area": "job_fit",
+        "reasons": [
+          "raw_question_not_grounded"
+        ],
+        "raw_question": "What edge case does the provided code demonstrate?",
+        "raw_reason": "The code handles logging an audit entry for actor and action, which aligns with the job requirement for logging audit data.",
+        "raw_evidence_id": 0
+      }
+    ],
+    "adapted": []
   },
-  {
-    "version": "adapted",
-    "example": "split_lines",
-    "question": "How does split_lines handle empty lines?",
-    "valid": true
-  },
-  {
-    "version": "adapted",
-    "example": "recent",
-    "question": "Why does recent return the last limit items?",
-    "valid": true
-  }
-]
+  "results": [
+    {
+      "version": "base",
+      "example": "decode_frame",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the edge case in the decode_frame function that could cause a runtime error?",
+      "reason": "The function raises a ValueError when the length mismatch occurs, which is a common edge case in data processing.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the edge case in the decode_frame function that could cause a runtime error?",
+      "raw_reason": "The function raises a ValueError when the length mismatch occurs, which is a common edge case in data processing.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "decode_frame"
+        ],
+        "behaviors": [
+          "error"
+        ]
+      },
+      "latency_s": 27.1803,
+      "generation_s": 27.1546
+    },
+    {
+      "version": "base",
+      "example": "paginateResults",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the paginateResults function?",
+      "reason": "The function paginates items by limiting the results and returning the current page and next cursor.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the paginateResults function?",
+      "raw_reason": "The function paginates items by limiting the results and returning the current page and next cursor.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "paginateresults"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 21.5713,
+      "generation_s": 21.5654
+    },
+    {
+      "version": "base",
+      "example": "MergeMaps",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the MergeMaps function?",
+      "reason": "The function merges two maps by adding all key-value pairs from the override map into the merged map.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the MergeMaps function?",
+      "raw_reason": "The function merges two maps by adding all key-value pairs from the override map into the merged map.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "mergemaps"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 20.9874,
+      "generation_s": 20.9821
+    },
+    {
+      "version": "base",
+      "example": "window_average",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the edge case in the window_average function?",
+      "reason": "The function raises a ValueError when window is <= 0, which is a key behavior to consider.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the edge case in the window_average function?",
+      "raw_reason": "The function raises a ValueError when window is <= 0, which is a key behavior to consider.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "window_average"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 26.7487,
+      "generation_s": 26.7431
+    },
+    {
+      "version": "base",
+      "example": "LRUCache",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What is the trade-off between using an OrderedDict and a regular dictionary in the LRUCache implementation?",
+      "reason": "The OrderedDict provides efficient insertion and deletion, but it may not be as efficient as a regular dictionary for lookups.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the trade-off between using an OrderedDict and a regular dictionary in the LRUCache implementation?",
+      "raw_reason": "The OrderedDict provides efficient insertion and deletion, but it may not be as efficient as a regular dictionary for lookups.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "lrucache",
+          "ordereddict"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 33.4075,
+      "generation_s": 33.3992
+    },
+    {
+      "version": "base",
+      "example": "runSequential",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off did you identify in the runSequential function?",
+      "reason": "The function processes tasks sequentially, which may limit scalability and concurrency.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off did you identify in the runSequential function?",
+      "raw_reason": "The function processes tasks sequentially, which may limit scalability and concurrency.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "runsequential"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 24.6582,
+      "generation_s": 24.6533
+    },
+    {
+      "version": "base",
+      "example": "timeoutDo",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off did you identify in the timeoutDo function?",
+      "reason": "The function introduces a timeout mechanism that may affect performance and reliability by delaying the execution of a function.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off did you identify in the timeoutDo function?",
+      "raw_reason": "The function introduces a timeout mechanism that may affect performance and reliability by delaying the execution of a function.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "timeoutdo"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 26.2737,
+      "generation_s": 26.2698
+    },
+    {
+      "version": "base",
+      "example": "atomic_write",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off does the atomic_write function demonstrate in terms of performance and reliability?",
+      "reason": "The function uses temporary files to store data, which introduces a trade-off between performance (temporary storage) and reliability (data integrity).",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off does the atomic_write function demonstrate in terms of performance and reliability?",
+      "raw_reason": "The function uses temporary files to store data, which introduces a trade-off between performance (temporary storage) and reliability (data integrity).",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "atomic_write"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 29.4174,
+      "generation_s": 29.4088
+    },
+    {
+      "version": "base",
+      "example": "BatchWriter",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the BatchWriter class did you personally design or write?",
+      "reason": "The BatchWriter class includes a flush method that handles batch operations, which is a key component of the solution.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the BatchWriter class did you personally design or write?",
+      "raw_reason": "The BatchWriter class includes a flush method that handles batch operations, which is a key component of the solution.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "batchwriter"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 29.309,
+      "generation_s": 29.3034
+    },
+    {
+      "version": "base",
+      "example": "FormValidator",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the FormValidator class did you personally design or write?",
+      "reason": "The 'validateField' method checks for email and age validation, which are specific behaviors in the symbol.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the FormValidator class did you personally design or write?",
+      "raw_reason": "The 'validateField' method checks for email and age validation, which are specific behaviors in the symbol.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "formvalidator"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 26.0883,
+      "generation_s": 26.0837
+    },
+    {
+      "version": "base",
+      "example": "WorkerPool.Submit",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific parts of WorkerPool.Submit in evidence_0.go did you design or write?",
+      "reason": "Ungrounded model draft replaced with a cited-evidence fallback.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": true,
+      "guard_fallback": true,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol did you design or write?",
+      "raw_reason": "The symbol represents a worker pool with a submit method that handles job submission, error handling, and cancellation.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": false,
+      "grounding_matches": {
+        "symbols": [],
+        "behaviors": []
+      },
+      "latency_s": 23.02,
+      "generation_s": 23.0165
+    },
+    {
+      "version": "base",
+      "example": "PaymentClient.charge",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the symbol 'PaymentClient.charge' did the candidate personally design or write?",
+      "reason": "The candidate implemented a validation check for positive amounts and stored the response in a dictionary.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol 'PaymentClient.charge' did the candidate personally design or write?",
+      "raw_reason": "The candidate implemented a validation check for positive amounts and stored the response in a dictionary.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "charge",
+          "paymentclient"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 23.92,
+      "generation_s": 23.9153
+    },
+    {
+      "version": "base",
+      "example": "parse_csv_stream",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What edge case does the parse_csv_stream function demonstrate?",
+      "reason": "The function handles CSV streams by reading each line as a dictionary and stripping whitespace from each key and value. This aligns with the job requirement for handling stream data.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What edge case does the parse_csv_stream function demonstrate?",
+      "raw_reason": "The function handles CSV streams by reading each line as a dictionary and stripping whitespace from each key and value. This aligns with the job requirement for handling stream data.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "parse_csv_stream"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 24.6859,
+      "generation_s": 24.6819
+    },
+    {
+      "version": "base",
+      "example": "authMiddleware",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What edge case does the authMiddleware function demonstrate?",
+      "reason": "The function checks for a Bearer token and verifies it, which demonstrates handling missing or invalid tokens.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What edge case does the authMiddleware function demonstrate?",
+      "raw_reason": "The function checks for a Bearer token and verifies it, which demonstrates handling missing or invalid tokens.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "authmiddleware"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 22.5525,
+      "generation_s": 22.5466
+    },
+    {
+      "version": "base",
+      "example": "HealthCheck",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does the HealthCheck function demonstrate a trade-off between performance and reliability?",
+      "reason": "The function uses a WaitGroup to manage goroutines, which improves concurrency but may introduce overhead. It also handles timeout and error conditions, which are critical for health checks.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does the HealthCheck function demonstrate a trade-off between performance and reliability?",
+      "raw_reason": "The function uses a WaitGroup to manage goroutines, which improves concurrency but may introduce overhead. It also handles timeout and error conditions, which are critical for health checks.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "healthcheck"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 34.6138,
+      "generation_s": 34.6068
+    },
+    {
+      "version": "base",
+      "example": "build_report",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What edge case does the build_report function demonstrate?",
+      "reason": "The function handles multiple rows and calculates share values correctly, showing a capability to handle data with multiple entries.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What edge case does the build_report function demonstrate?",
+      "raw_reason": "The function handles multiple rows and calculates share values correctly, showing a capability to handle data with multiple entries.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "build_report"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 22.58,
+      "generation_s": 22.577
+    },
+    {
+      "version": "base",
+      "example": "parse_size_bytes",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the parse_size_bytes function?",
+      "reason": "The function correctly parses and scales size units (KB, MB, GB) from a string input.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the parse_size_bytes function?",
+      "raw_reason": "The function correctly parses and scales size units (KB, MB, GB) from a string input.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "parse_size_bytes"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 23.548,
+      "generation_s": 23.5428
+    },
+    {
+      "version": "base",
+      "example": "binary_search_left",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the binary_search_left function in the evidence?",
+      "reason": "The function performs a binary search to find the leftmost occurrence of a target in a list of items.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the binary_search_left function in the evidence?",
+      "raw_reason": "The function performs a binary search to find the leftmost occurrence of a target in a list of items.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "binary_search_left"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 23.2691,
+      "generation_s": 23.266
+    },
+    {
+      "version": "base",
+      "example": "parseCookieHeader",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the parseCookieHeader function?",
+      "reason": "The function parses a cookie header string and returns a dictionary of cookies.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the parseCookieHeader function?",
+      "raw_reason": "The function parses a cookie header string and returns a dictionary of cookies.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "parsecookieheader"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 20.7708,
+      "generation_s": 20.7643
+    },
+    {
+      "version": "base",
+      "example": "NormalizeEmail",
+      "area": "understanding",
+      "valid": true,
+      "question": "What is the behavior of the NormalizeEmail function?",
+      "reason": "The function normalizes email addresses by removing whitespace and splitting on the '@' character, then converting both parts to lowercase.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What is the behavior of the NormalizeEmail function?",
+      "raw_reason": "The function normalizes email addresses by removing whitespace and splitting on the '@' character, then converting both parts to lowercase.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "normalizeemail"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 23.0914,
+      "generation_s": 23.0883
+    },
+    {
+      "version": "base",
+      "example": "BufferedWriter",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off does the BufferedWriter class represent in the code?",
+      "reason": "The class uses a buffer to store data before writing to the sink, which reduces the number of writes but increases memory usage.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off does the BufferedWriter class represent in the code?",
+      "raw_reason": "The class uses a buffer to store data before writing to the sink, which reduces the number of writes but increases memory usage.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "bufferedwriter"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 23.925,
+      "generation_s": 23.9226
+    },
+    {
+      "version": "base",
+      "example": "with_retry",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off does the with_retry decorator introduce in the code?",
+      "reason": "It increases the number of retries and introduces a failure mode where a single exception is raised instead of multiple.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off does the with_retry decorator introduce in the code?",
+      "raw_reason": "It increases the number of retries and introduces a failure mode where a single exception is raised instead of multiple.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "decorator",
+          "with_retry"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 22.6447,
+      "generation_s": 22.6406
+    },
+    {
+      "version": "base",
+      "example": "poolLimit",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off does the poolLimit function demonstrate in terms of performance and resource usage?",
+      "reason": "The function uses a Set to track running promises, which limits the number of concurrent tasks, thus balancing performance and resource usage.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off does the poolLimit function demonstrate in terms of performance and resource usage?",
+      "raw_reason": "The function uses a Set to track running promises, which limits the number of concurrent tasks, thus balancing performance and resource usage.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "poollimit"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 35.7169,
+      "generation_s": 35.7138
+    },
+    {
+      "version": "base",
+      "example": "Debouncer",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "What trade-off did the Debouncer implementation make in terms of performance and resource usage?",
+      "reason": "The Debouncer reduces the number of concurrent calls by delaying the execution of the function until a certain number of events have occurred.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What trade-off did the Debouncer implementation make in terms of performance and resource usage?",
+      "raw_reason": "The Debouncer reduces the number of concurrent calls by delaying the execution of the function until a certain number of events have occurred.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "debouncer"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 26.3363,
+      "generation_s": 26.3315
+    },
+    {
+      "version": "base",
+      "example": "InventoryService.reserve",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the symbol InventoryService.reserve was designed or written by the candidate?",
+      "reason": "The candidate implemented a reserve method that handles stock levels and raises an error when quantity is invalid.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol InventoryService.reserve was designed or written by the candidate?",
+      "raw_reason": "The candidate implemented a reserve method that handles stock levels and raises an error when quantity is invalid.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "inventoryservice",
+          "reserve"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 25.2614,
+      "generation_s": 25.2535
+    },
+    {
+      "version": "base",
+      "example": "ReportExporter.to_csv",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the symbol 'ReportExporter' did the candidate personally design or write?",
+      "reason": "The candidate implemented a CSV export functionality for a ReportExporter class.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol 'ReportExporter' did the candidate personally design or write?",
+      "raw_reason": "The candidate implemented a CSV export functionality for a ReportExporter class.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "reportexporter"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 22.9984,
+      "generation_s": 22.9932
+    },
+    {
+      "version": "base",
+      "example": "ModalController.close",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the symbol 'ModalController.close' did the candidate personally design or write?",
+      "reason": "The candidate implemented the 'close()' method for the 'ModalController' class, which handles the closing behavior of a modal.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol 'ModalController.close' did the candidate personally design or write?",
+      "raw_reason": "The candidate implemented the 'close()' method for the 'ModalController' class, which handles the closing behavior of a modal.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "close",
+          "modalcontroller"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 27.1745,
+      "generation_s": 27.1691
+    },
+    {
+      "version": "base",
+      "example": "JobRunner.Run",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which specific branch or component of the symbol 'JobRunner.Run' did the candidate personally design or write?",
+      "reason": "The candidate implemented a custom channel-based job execution mechanism in Go.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which specific branch or component of the symbol 'JobRunner.Run' did the candidate personally design or write?",
+      "raw_reason": "The candidate implemented a custom channel-based job execution mechanism in Go.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "jobrunner",
+          "run"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 22.4289,
+      "generation_s": 22.4265
+    },
+    {
+      "version": "base",
+      "example": "load_environment",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What behavior in the code demonstrates a requirement for handling environment variables with case sensitivity?",
+      "reason": "The code correctly handles environment variables with case sensitivity by checking the case of the key in the defaults dictionary.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What behavior in the code demonstrates a requirement for handling environment variables with case sensitivity?",
+      "raw_reason": "The code correctly handles environment variables with case sensitivity by checking the case of the key in the defaults dictionary.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": false,
+      "grounding_matches": {
+        "symbols": [],
+        "behaviors": []
+      },
+      "latency_s": 22.7831,
+      "generation_s": 22.7788
+    },
+    {
+      "version": "base",
+      "example": "send_with_backoff",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What behavior in the send_with_backoff function demonstrates a trade-off between retrying and increasing delay?",
+      "reason": "The function increases delay exponentially with each attempt, which shows a trade-off between retrying and reducing the number of attempts.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What behavior in the send_with_backoff function demonstrates a trade-off between retrying and increasing delay?",
+      "raw_reason": "The function increases delay exponentially with each attempt, which shows a trade-off between retrying and reducing the number of attempts.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "delay",
+          "send_with_backoff"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 25.5789,
+      "generation_s": 25.5756
+    },
+    {
+      "version": "base",
+      "example": "formatCurrency",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What behavior in the formatCurrency function demonstrates a skill related to currency formatting?",
+      "reason": "The function correctly handles currency formatting with locale, currency, and ensures the amount is finite.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What behavior in the formatCurrency function demonstrates a skill related to currency formatting?",
+      "raw_reason": "The function correctly handles currency formatting with locale, currency, and ensures the amount is finite.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "currency",
+          "formatcurrency"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 21.7549,
+      "generation_s": 21.7486
+    },
+    {
+      "version": "base",
+      "example": "WriteAudit",
+      "area": "job_fit",
+      "valid": true,
+      "question": "What edge case does the provided code demonstrate?",
+      "reason": "The code handles logging an audit entry for actor and action, which aligns with the job requirement for logging audit data.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "What edge case does the provided code demonstrate?",
+      "raw_reason": "The code handles logging an audit entry for actor and action, which aligns with the job requirement for logging audit data.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": false,
+      "grounding_matches": {
+        "symbols": [],
+        "behaviors": []
+      },
+      "latency_s": 22.3967,
+      "generation_s": 22.3914
+    },
+    {
+      "version": "adapted",
+      "example": "decode_frame",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does decode_frame raise a length mismatch error before decoding raw?",
+      "reason": "Clarify decode_frame length mismatch check.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does decode_frame raise a length mismatch error before decoding raw?",
+      "raw_reason": "Clarify decode_frame length mismatch check.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "decode_frame",
+          "length",
+          "mismatch",
+          "raw"
+        ],
+        "behaviors": [
+          "error"
+        ]
+      },
+      "latency_s": 15.4498,
+      "generation_s": 15.4467
+    },
+    {
+      "version": "adapted",
+      "example": "paginateResults",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does paginateResults truncate items before returning a page?",
+      "reason": "Clarify paginateResults truncation.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does paginateResults truncate items before returning a page?",
+      "raw_reason": "Clarify paginateResults truncation.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "items",
+          "page",
+          "paginateresults"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 14.5624,
+      "generation_s": 14.5585
+    },
+    {
+      "version": "adapted",
+      "example": "MergeMaps",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does MergeMaps duplicate entries before overwriting them?",
+      "reason": "Clarify MergeMaps duplicate entry ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does MergeMaps duplicate entries before overwriting them?",
+      "raw_reason": "Clarify MergeMaps duplicate entry ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "mergemaps"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 14.3651,
+      "generation_s": 14.3628
+    },
+    {
+      "version": "adapted",
+      "example": "window_average",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does window_average raise ValueError if window is zero?",
+      "reason": "Discuss window_average zero-raise.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does window_average raise ValueError if window is zero?",
+      "raw_reason": "Discuss window_average zero-raise.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "valueerror",
+          "window",
+          "window_average"
+        ],
+        "behaviors": [
+          "zero"
+        ]
+      },
+      "latency_s": 14.6545,
+      "generation_s": 14.651
+    },
+    {
+      "version": "adapted",
+      "example": "LRUCache",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does LRUCache use OrderedDict instead of a regular dictionary for storing items?",
+      "reason": "Discuss LRUCache OrderedDict trade-off.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does LRUCache use OrderedDict instead of a regular dictionary for storing items?",
+      "raw_reason": "Discuss LRUCache OrderedDict trade-off.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "items",
+          "lrucache",
+          "ordereddict"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 17.4121,
+      "generation_s": 17.4067
+    },
+    {
+      "version": "adapted",
+      "example": "runSequential",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does runSequential return a promise for each task instead of a single result?",
+      "reason": "Discuss runSequential promise-returning trade-off.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does runSequential return a promise for each task instead of a single result?",
+      "raw_reason": "Discuss runSequential promise-returning trade-off.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "runsequential",
+          "task"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 15.4739,
+      "generation_s": 15.4725
+    },
+    {
+      "version": "adapted",
+      "example": "timeoutDo",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does timeoutDo defer the function before returning?",
+      "reason": "Clarify timeoutDo defer order.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does timeoutDo defer the function before returning?",
+      "raw_reason": "Clarify timeoutDo defer order.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "timeoutdo"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 13.6786,
+      "generation_s": 13.6763
+    },
+    {
+      "version": "adapted",
+      "example": "atomic_write",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does atomic_write replace the temp file with the original path instead of deleting it on failure?",
+      "reason": "Discuss atomic_write replacement rationale.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does atomic_write replace the temp file with the original path instead of deleting it on failure?",
+      "raw_reason": "Discuss atomic_write replacement rationale.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "atomic_write",
+          "path",
+          "replace"
+        ],
+        "behaviors": [
+          "failure",
+          "replace",
+          "temp"
+        ]
+      },
+      "latency_s": 16.658,
+      "generation_s": 16.6517
+    },
+    {
+      "version": "adapted",
+      "example": "BatchWriter",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of BatchWriter did you implement, particularly the flush and buffer clearing?",
+      "reason": "Clarify BatchWriter flush ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of BatchWriter did you implement, particularly the flush and buffer clearing?",
+      "raw_reason": "Clarify BatchWriter flush ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "batchwriter",
+          "buffer",
+          "flush"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.7608,
+      "generation_s": 16.7568
+    },
+    {
+      "version": "adapted",
+      "example": "FormValidator",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of FormValidator did you write, particularly the email validation?",
+      "reason": "Clarify FormValidator email validation ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of FormValidator did you write, particularly the email validation?",
+      "raw_reason": "Clarify FormValidator email validation ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "email",
+          "formvalidator"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.1626,
+      "generation_s": 16.1583
+    },
+    {
+      "version": "adapted",
+      "example": "WorkerPool.Submit",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of WorkerPool.Submit did you implement, particularly the pool closed error handling?",
+      "reason": "Clarify WorkerPool.Submit ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of WorkerPool.Submit did you implement, particularly the pool closed error handling?",
+      "raw_reason": "Clarify WorkerPool.Submit ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "closed",
+          "pool",
+          "submit",
+          "workerpool"
+        ],
+        "behaviors": [
+          "error"
+        ]
+      },
+      "latency_s": 15.9872,
+      "generation_s": 15.9847
+    },
+    {
+      "version": "adapted",
+      "example": "PaymentClient.charge",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of PaymentClient.charge did you write, particularly the validation and store mapping?",
+      "reason": "Clarify PaymentClient.charge ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of PaymentClient.charge did you write, particularly the validation and store mapping?",
+      "raw_reason": "Clarify PaymentClient.charge ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "charge",
+          "paymentclient",
+          "store"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.8509,
+      "generation_s": 16.8475
+    },
+    {
+      "version": "adapted",
+      "example": "parse_csv_stream",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does parse_csv_stream support the data processing requirement?",
+      "reason": "Connect parse_csv_stream to data processing requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does parse_csv_stream support the data processing requirement?",
+      "raw_reason": "Connect parse_csv_stream to data processing requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "parse_csv_stream"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 14.3007,
+      "generation_s": 14.2984
+    },
+    {
+      "version": "adapted",
+      "example": "authMiddleware",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does authMiddleware support the role's token validation requirement?",
+      "reason": "Connect authMiddleware to token validation requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does authMiddleware support the role's token validation requirement?",
+      "raw_reason": "Connect authMiddleware to token validation requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "authmiddleware",
+          "token"
+        ],
+        "behaviors": [
+          "token",
+          "validation"
+        ]
+      },
+      "latency_s": 16.1923,
+      "generation_s": 16.1869
+    },
+    {
+      "version": "adapted",
+      "example": "HealthCheck",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does HealthCheck support the monitoring requirement?",
+      "reason": "Connect HealthCheck to monitoring requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does HealthCheck support the monitoring requirement?",
+      "raw_reason": "Connect HealthCheck to monitoring requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "healthcheck"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.3885,
+      "generation_s": 16.3819
+    },
+    {
+      "version": "adapted",
+      "example": "build_report",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does build_report support the reporting requirement?",
+      "reason": "Connect build_report to reporting requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does build_report support the reporting requirement?",
+      "raw_reason": "Connect build_report to reporting requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "build_report"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 13.8362,
+      "generation_s": 13.8335
+    },
+    {
+      "version": "adapted",
+      "example": "parse_size_bytes",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does parse_size_bytes scale bytes with KB, MB, GB instead of a unit multiplier?",
+      "reason": "Clarify parse_size_bytes scale bytes choice.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does parse_size_bytes scale bytes with KB, MB, GB instead of a unit multiplier?",
+      "raw_reason": "Clarify parse_size_bytes scale bytes choice.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "gb",
+          "kb",
+          "mb",
+          "parse_size_bytes",
+          "scale",
+          "unit"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 18.4715,
+      "generation_s": 18.4669
+    },
+    {
+      "version": "adapted",
+      "example": "binary_search_left",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does binary_search_left return low if it matches the target?",
+      "reason": "Clarify binary_search_left return logic.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does binary_search_left return low if it matches the target?",
+      "raw_reason": "Clarify binary_search_left return logic.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "binary_search_left",
+          "low",
+          "target"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 17.1944,
+      "generation_s": 17.1914
+    },
+    {
+      "version": "adapted",
+      "example": "parseCookieHeader",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does parseCookieHeader skip empty key entries before decoding?",
+      "reason": "Clarify parseCookieHeader skip empty key entries.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does parseCookieHeader skip empty key entries before decoding?",
+      "raw_reason": "Clarify parseCookieHeader skip empty key entries.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "key",
+          "parsecookieheader"
+        ],
+        "behaviors": [
+          "empty"
+        ]
+      },
+      "latency_s": 16.0989,
+      "generation_s": 16.0949
+    },
+    {
+      "version": "adapted",
+      "example": "NormalizeEmail",
+      "area": "understanding",
+      "valid": true,
+      "question": "Why does NormalizeEmail trim the raw string before splitting the email address?",
+      "reason": "Clarify NormalizeEmail trimming.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does NormalizeEmail trim the raw string before splitting the email address?",
+      "raw_reason": "Clarify NormalizeEmail trimming.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "email",
+          "normalizeemail",
+          "raw"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 14.6058,
+      "generation_s": 14.6024
+    },
+    {
+      "version": "adapted",
+      "example": "BufferedWriter",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does BufferedWriter limit the buffer before writing, and what is the flush behavior?",
+      "reason": "Clarify BufferedWriter flush behavior.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does BufferedWriter limit the buffer before writing, and what is the flush behavior?",
+      "raw_reason": "Clarify BufferedWriter flush behavior.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "buffer",
+          "bufferedwriter",
+          "flush",
+          "limit"
+        ],
+        "behaviors": [
+          "limit"
+        ]
+      },
+      "latency_s": 15.4568,
+      "generation_s": 15.4543
+    },
+    {
+      "version": "adapted",
+      "example": "with_retry",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does with_retry track the last error before retrying?",
+      "reason": "Clarify with_retry error tracking.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does with_retry track the last error before retrying?",
+      "raw_reason": "Clarify with_retry error tracking.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "with_retry"
+        ],
+        "behaviors": [
+          "error"
+        ]
+      },
+      "latency_s": 15.0132,
+      "generation_s": 15.0099
+    },
+    {
+      "version": "adapted",
+      "example": "poolLimit",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does poolLimit track promises in a running set before adding them to results?",
+      "reason": "Clarify poolLimit promise tracking.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does poolLimit track promises in a running set before adding them to results?",
+      "raw_reason": "Clarify poolLimit promise tracking.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "poollimit",
+          "results",
+          "running"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.5336,
+      "generation_s": 16.5296
+    },
+    {
+      "version": "adapted",
+      "example": "Debouncer",
+      "area": "design_reasoning",
+      "valid": true,
+      "question": "Why does Debouncer defer Stop before timer and wait?",
+      "reason": "Clarify Debouncer Stop ordering.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Why does Debouncer defer Stop before timer and wait?",
+      "raw_reason": "Clarify Debouncer Stop ordering.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "debouncer",
+          "stop",
+          "timer",
+          "wait"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 14.5086,
+      "generation_s": 14.5056
+    },
+    {
+      "version": "adapted",
+      "example": "InventoryService.reserve",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of InventoryService.reserve and release did you write, particularly the validation and return value?",
+      "reason": "Clarify InventoryService.reserve ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of InventoryService.reserve and release did you write, particularly the validation and return value?",
+      "raw_reason": "Clarify InventoryService.reserve ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "inventoryservice",
+          "release",
+          "reserve"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 17.4535,
+      "generation_s": 17.4488
+    },
+    {
+      "version": "adapted",
+      "example": "ReportExporter.to_csv",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of ReportExporter.to_csv did you write, particularly the writer.writerow?",
+      "reason": "Clarify ReportExporter.to_csv ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of ReportExporter.to_csv did you write, particularly the writer.writerow?",
+      "raw_reason": "Clarify ReportExporter.to_csv ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "reportexporter",
+          "to_csv",
+          "writer",
+          "writerow"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.9605,
+      "generation_s": 16.9549
+    },
+    {
+      "version": "adapted",
+      "example": "ModalController.close",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of ModalController.close did you write, particularly the opener focus handling?",
+      "reason": "Clarify ModalController.close focus ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of ModalController.close did you write, particularly the opener focus handling?",
+      "raw_reason": "Clarify ModalController.close focus ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "close",
+          "focus",
+          "modalcontroller",
+          "opener"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 16.5516,
+      "generation_s": 16.5471
+    },
+    {
+      "version": "adapted",
+      "example": "JobRunner.Run",
+      "area": "ownership",
+      "valid": true,
+      "question": "Which parts of JobRunner.Run did you implement, particularly the context cancellation channel?",
+      "reason": "Clarify JobRunner.Run ownership.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "Which parts of JobRunner.Run did you implement, particularly the context cancellation channel?",
+      "raw_reason": "Clarify JobRunner.Run ownership.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "context",
+          "jobrunner",
+          "run"
+        ],
+        "behaviors": [
+          "cancellation"
+        ]
+      },
+      "latency_s": 15.7336,
+      "generation_s": 15.7315
+    },
+    {
+      "version": "adapted",
+      "example": "load_environment",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does load_environment support the environment configuration requirement?",
+      "reason": "Connect load_environment to environment config requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does load_environment support the environment configuration requirement?",
+      "raw_reason": "Connect load_environment to environment config requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "load_environment"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 13.8593,
+      "generation_s": 13.8559
+    },
+    {
+      "version": "adapted",
+      "example": "send_with_backoff",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does send_with_backoff support the retry mechanism requirement?",
+      "reason": "Connect send_with_backoff to retry requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does send_with_backoff support the retry mechanism requirement?",
+      "raw_reason": "Connect send_with_backoff to retry requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "send_with_backoff"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 15.4438,
+      "generation_s": 15.4397
+    },
+    {
+      "version": "adapted",
+      "example": "formatCurrency",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does formatCurrency support the currency formatting requirement?",
+      "reason": "Connect formatCurrency to currency formatting requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does formatCurrency support the currency formatting requirement?",
+      "raw_reason": "Connect formatCurrency to currency formatting requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "currency",
+          "formatcurrency"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 13.8712,
+      "generation_s": 13.8658
+    },
+    {
+      "version": "adapted",
+      "example": "WriteAudit",
+      "area": "job_fit",
+      "valid": true,
+      "question": "How does WriteAudit support the logging requirement?",
+      "reason": "Connect WriteAudit to logging requirement.",
+      "evidence_id": 0,
+      "expected_evidence_id": 0,
+      "fallback": false,
+      "guard_fallback": false,
+      "generic_rejected": false,
+      "raw_question": "How does WriteAudit support the logging requirement?",
+      "raw_reason": "Connect WriteAudit to logging requirement.",
+      "raw_evidence_id": 0,
+      "evidence_id_correct": true,
+      "schema_valid": true,
+      "schema_errors": [],
+      "grounded": true,
+      "grounding_matches": {
+        "symbols": [
+          "writeaudit"
+        ],
+        "behaviors": []
+      },
+      "latency_s": 13.7129,
+      "generation_s": 13.7086
+    }
+  ]
+}

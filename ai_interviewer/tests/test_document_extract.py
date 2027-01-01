@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from ai_interviewer.document_extract import extract_projects, extract_requirements
+from ai_interviewer.document_extract import (extract_projects, extract_requirements,
+                                             find_skill_gaps)
 from ai_interviewer.question_generator import parse_model_json
 
 
@@ -51,3 +52,47 @@ Skills
     def test_no_invented_sections(self):
         self.assertEqual(extract_projects('Skills\n- Python', []), [])
         self.assertEqual(extract_requirements('About us\n- A company'), [])
+
+    def test_skill_gaps_are_missing_or_thin_and_cite_verbatim_quotes(self):
+        resume = ('Skills\n- Python\n- Go\n- SQL\nProjects\nNotes\n'
+                  '- Built a CLI in Python.\n')
+        requirements = extract_requirements('## Requirements\n- Strong SQL skills\n- Go services\n')
+        records = [
+            {'type': 'function', 'language': 'Python', 'path': 'notes.py', 'name': 'add',
+             'code': 'def add(a, b):\n    return a + b'},
+            {'type': 'function', 'language': 'Python', 'path': 'parse.py', 'name': 'parse',
+             'code': 'def parse(x):\n    return x.strip()'},
+        ]
+        gaps = find_skill_gaps(resume, requirements, records)
+        by_skill = {gap['skill']: gap for gap in gaps}
+        self.assertIn('Go', by_skill)
+        self.assertIn('SQL', by_skill)
+        self.assertNotIn('Python', by_skill)
+        self.assertEqual(by_skill['Go']['status'], 'missing')
+        self.assertEqual(by_skill['Go']['requirement'], 'Go services')
+        self.assertEqual(by_skill['Go']['claim'], '- Go')
+        self.assertEqual(by_skill['Go']['requirement_quote'], '- Go services')
+        self.assertEqual(by_skill['SQL']['status'], 'missing')
+        self.assertEqual(gaps[0]['requirement'] is not None, True)
+
+    def test_single_excerpt_skill_is_thin(self):
+        resume = '- Built a tool in Python.\n'
+        records = [{'type': 'function', 'language': 'Python', 'path': 'one.py', 'name': 'f',
+                    'code': 'def f():\n    return 1'}]
+        gaps = find_skill_gaps(resume, [], records)
+        self.assertEqual(gaps[0]['skill'], 'Python')
+        self.assertEqual(gaps[0]['status'], 'thin')
+        self.assertIsNone(gaps[0]['requirement'])
+
+    def test_language_skill_markers_do_not_cross_match(self):
+        resume = 'Skills\n- Python\n- Java\n- Go\nProjects\nTool\n- Built a JS app.\n'
+        records = [
+            {'type': 'function', 'language': 'JavaScript', 'path': 'app.js', 'name': 'load',
+             'code': 'import React from "react";\nconst load = x => x;'},
+            {'type': 'function', 'language': 'Python', 'path': 'models.py', 'name': 'Model',
+             'code': 'class Model:\n    pass'},
+        ]
+        gaps = {gap['skill']: gap for gap in find_skill_gaps(resume, [], records)}
+        self.assertEqual(gaps['Python']['status'], 'thin')
+        self.assertEqual(gaps['Java']['status'], 'missing')
+        self.assertEqual(gaps['Go']['status'], 'missing')

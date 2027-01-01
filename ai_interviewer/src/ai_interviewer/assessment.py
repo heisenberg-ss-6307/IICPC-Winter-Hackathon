@@ -75,8 +75,17 @@ def expression_behavior(item):
 def behavior(item):
     """Find a checkable return expression or a specific data operation."""
     found = expression_behavior(item)
-    if found or item.get('language') not in (None, 'Python'):
+    if found:
+        # Returned json.loads/json.dumps expressions are JSON operations too,
+        # so align their labels with the data-operation checks below.
+        aliases = {'loads': ('json_parse', 'JSON parsing'),
+                   'dumps': ('json_format', 'JSON serialization')}
+        if found.get('label') in aliases:
+            label, topic = aliases[found['label']]
+            found = dict(found, label=label, topic=topic)
         return found
+    if item.get('language') not in (None, 'Python'):
+        return None
     try:
         tree = ast.parse(textwrap.dedent(item.get('code', '')))
     except (SyntaxError, ValueError):
@@ -107,9 +116,13 @@ def check_answer(item, answer):
     fact = behavior(item or {})
     if not fact or not isinstance(answer, str):
         return None
-    for sentence in re.split(r'[.!?\n]+', answer[:1200]):
+    normalized = answer[:1200].replace('\u2019', "'")
+    negation = (r"\b(?:not|never|cannot|can't|won't|wouldn't|shouldn't|couldn't|"
+                r"doesn't|isn't|aren't|wasn't|weren't|didn't|don't|doesnt|isnt|"
+                r"dont|cant|ignore|instead)\b")
+    for sentence in re.split(r'[.!?\n]+', normalized):
         sentence = sentence.strip()[:160]
-        if re.search(r'\b(not|never|doesn.t|isn.t|ignore|instead)\b', sentence, re.I):
+        if re.search(negation, sentence, re.I):
             continue
         if re.search(fact['pattern'], sentence, re.I) and all(
                 re.search(r'\b' + re.escape(name) + r'\b', sentence, re.I) for name in fact['operands']):

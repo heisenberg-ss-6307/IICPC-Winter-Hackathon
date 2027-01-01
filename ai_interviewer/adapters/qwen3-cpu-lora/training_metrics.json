@@ -1,8 +1,18 @@
 {
-  "steps": 32,
+  "mode": "single_excerpt",
+  "single_excerpt": true,
+  "steps": 192,
   "epochs": 2,
-  "train_examples": 16,
-  "validation_examples": 4,
-  "validation_loss_before": 3.2217840552330017,
-  "validation_loss_after": 0.4925744980573654
+  "lora_r": 8,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "train_examples": 96,
+  "validation_examples": 32,
+  "max_sequence_tokens": 469,
+  "multi_excerpt": false,
+  "prompt_masked_with_minus_100": true,
+  "validation_loss_before": 3.4642859399318695,
+  "validation_loss_after": 1.1430420186370611
 }

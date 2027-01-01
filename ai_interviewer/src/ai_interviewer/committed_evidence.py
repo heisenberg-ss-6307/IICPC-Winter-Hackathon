@@ -41,10 +41,13 @@ def build_committed_index(repo_path):
     root = Path(repo_path)
 
     def git(*args):
-        return subprocess.run(['git', '-C', str(root), *args], check=True,
-                              capture_output=True).stdout
+        return subprocess.run(['git', '-c', 'safe.directory=*', '-C', str(root), *args],
+                              check=True, capture_output=True).stdout
 
-    entries = git('ls-tree', '-r', '-z', 'main').split(b'\0')
+    try:
+        entries = git('ls-tree', '-r', '-z', 'main').split(b'\0')
+    except (subprocess.CalledProcessError, OSError):
+        return []
     records = []
     for entry in entries:
         if not entry:
@@ -56,7 +59,10 @@ def build_committed_index(repo_path):
         language = LANGUAGES.get(Path(path).suffix.lower())
         if language is None:
             continue
-        raw = git('show', f'main:{path}')
+        try:
+            raw = git('show', f'main:{path}')
+        except (subprocess.CalledProcessError, OSError):
+            continue
         if len(raw) > 512_000:
             continue
         source = raw.decode('utf-8', 'replace')
